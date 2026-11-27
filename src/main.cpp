@@ -2,6 +2,7 @@
 #include "wiper_control.h"
 #include "lighting_verification.h"
 #include "door_verification.h"
+#include "bcm_verification.h"
 // ============================================
 // TEST ENVIRONMENT
 // ============================================
@@ -856,6 +857,7 @@ void setup()
     Serial.println("================================");
     Lighting_RunVerification();
     Door_RunVerification();
+    Bcm_RunVerification();
 }
 
 
