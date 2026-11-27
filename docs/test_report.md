@@ -75,3 +75,32 @@ On-target functional verification using simulated
 sensor inputs and injected timestamps.
 Physical actuator operation, real-time scheduling,
 AUTOSAR runtime integration and HIL remain pending.
+## Milestone 4 — Door Controller Verification
+
+Target: ESP32 DevKit V1
+
+Results:
+- Wiper controller: 94/94 PASS
+- Lighting controller: 88/88 PASS
+- Door controller: 78/78 PASS
+- Combined: 260/260 PASS
+
+Verified door functionality:
+- Startup initialization
+- Independent four-door debouncing
+- Switch bounce rejection
+- Duplicate sample rejection
+- Excessive sample gap handling
+- Bitmask aggregation
+- Sensor range and freshness diagnostics
+- Door-ajar warning
+- Interior light retention
+- Reopening and timer cancellation
+- Battery-saving timeout and rearming
+- Timestamp rollover
+
+Scope:
+On-target functional verification using simulated
+inputs and deterministic timestamp injection.
+Physical hardware validation, scheduling,
+system integration and AUTOSAR runtime are pending.
