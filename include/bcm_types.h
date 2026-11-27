@@ -28,8 +28,8 @@ typedef enum{
 
 typedef struct{
     uint8_t rainIntensity;
-    WiperMode mode;
-    ManualButtonState button;
+    uint8_t mode;;
+    uint8_t button;;
     bool motorFault;
     bool resetRequest;
     uint32_t rainSampleTimeStamp;

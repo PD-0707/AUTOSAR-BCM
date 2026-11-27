@@ -24,3 +24,30 @@ Limitations:
 - Physical actuator control not verified.
 - Real-time scheduling not verified.
 - AUTOSAR RTE and BSW integration pending.
+
+## Milestone 2: Advanced Wiper Verification
+
+Target: ESP32 DevKit V1
+Date: 27 November 2026
+
+Total assertions: 94
+Passed: 94
+Failed: 0
+Pass rate: 100%
+
+Verified:
+- Threshold boundary conditions
+- Sensor freshness and timeout monitoring
+- Diagnostic reset robustness
+- Duplicate sample rejection
+- Recovery debouncing
+- Simultaneous fault handling
+- Startup restart interlock
+- Invalid operating mode handling
+- 32-bit timestamp rollover
+
+Overall Result: PASS
+
+Scope: On-target application testing with simulated
+inputs and simulated time.
+AUTOSAR runtime integration remains pending.
