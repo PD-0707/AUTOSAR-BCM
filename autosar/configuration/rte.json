@@ -1,0 +1,8 @@
+{
+    "Class": "Rte",
+    "Arxml": [
+        "../arxml/BcmDataTypes.arxml",
+        "../arxml/BcmInterfaces.arxml",
+        "../arxml/WiperControl.arxml"
+    ]
+}
