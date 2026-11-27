@@ -51,3 +51,27 @@ Overall Result: PASS
 Scope: On-target application testing with simulated
 inputs and simulated time.
 AUTOSAR runtime integration remains pending.
+
+## Milestone 3 — Lighting Controller Verification
+
+Target: ESP32 DevKit V1
+
+- Wiper regression: 94/94 assertions passed.
+- Lighting verification: 88/88 assertions passed.
+- Combined result: 182/182 assertions passed.
+
+Verified lighting functionality:
+- Initialization
+- Hysteresis boundaries
+- Asymmetric temporal filtering
+- Interrupted transitions
+- Sensor range and freshness diagnostics
+- Fault fallback and recovery
+- Mode arbitration
+- Timestamp rollover
+
+Scope:
+On-target functional verification using simulated
+sensor inputs and injected timestamps.
+Physical actuator operation, real-time scheduling,
+AUTOSAR runtime integration and HIL remain pending.

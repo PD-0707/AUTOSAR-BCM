@@ -1,6 +1,6 @@
 #include <Arduino.h>
 #include "wiper_control.h"
-
+#include "lighting_verification.h"
 // ============================================
 // TEST ENVIRONMENT
 // ============================================
@@ -853,7 +853,9 @@ void setup()
     );
 
     Serial.println("================================");
+    Lighting_RunVerification();
 }
+
 
 void loop()
 {

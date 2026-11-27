@@ -55,4 +55,6 @@ typedef struct{
     uint32_t lastProcessedRainTimeStamp;
     bool rainSampleProcessed;
 }WiperInternalState;
+
+
 #endif
