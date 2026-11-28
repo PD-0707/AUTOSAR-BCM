@@ -1,4 +1,4 @@
-# AUTOSAR-BCM
+﻿# AUTOSAR-BCM
 
 ## Automotive Body Control Module
 
@@ -149,3 +149,40 @@ original licensing terms.
 
 Project-specific modifications and integration files are
 preserved separately under autosar/integration.
+
+
+## System overview
+
+![Functional block diagram](docs/images/block-diagram.svg)
+
+The BCM processes simulated vehicle inputs, controls wiper, lighting and door functions, and aggregates diagnostic faults. The physical ESP32 demonstration uses switches and LEDs instead of automotive sensors and actuators.
+
+## Control flow
+
+![Control flowchart](docs/images/flowchart.svg)
+
+Door monitoring runs nominally every 10 ms; wiper and lighting control run every 100 ms. Fault handling is controller-specific. The virtual ECU additionally reports events to DEM.
+
+## Software architecture
+
+![Software architecture](docs/images/architecture.svg)
+
+The ESP32 and virtual ECU share application logic and RTE bindings but use separate execution environments. The virtual ECU integrates autoas/as BSW; the ESP32 uses FreeRTOS and custom drivers. Generated AUTOSAR OS configuration is not executed in the verified build.
+
+## Live hardware demonstration
+
+![ESP32 BCM breadboard prototype](docs/images/live-demo.png)
+
+Physical prototype with ESP32, push buttons, jumper wires and LED actuator indicators. The photo documents the hardware setup, not physical CAN or full AUTOSAR execution.
+
+## Verification highlights
+
+| Metric | Result |
+|---|---:|
+| Final virtual ECU assertions | 95/95 |
+| Failed assertions | 0 |
+| Configured diagnostic events exercised | 15/15 |
+| ESP32 firmware build | Successful |
+
+See [validation evidence](reports/bcm_validation.json) and [test report](docs/test_report.md). Virtual tests are software-in-the-loop; production AUTOSAR compliance is not claimed.
+
