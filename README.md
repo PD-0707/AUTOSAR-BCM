@@ -186,3 +186,15 @@ Physical prototype with ESP32, push buttons, jumper wires and LED actuator indic
 
 See [validation evidence](reports/bcm_validation.json) and [test report](docs/test_report.md). Virtual tests are software-in-the-loop; production AUTOSAR compliance is not claimed.
 
+
+## License
+
+This integrated software project is released under
+the GNU General Public License v3.0.
+
+See [LICENSE](LICENSE) and
+[Third-party notices](THIRD_PARTY_NOTICES.md).
+
+The upstream autoas/as implementation is credited
+to its original authors.
+
