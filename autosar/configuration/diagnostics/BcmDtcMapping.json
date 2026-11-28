@@ -1,0 +1,92 @@
+[
+    {
+        "Bit": 0,
+        "Event": "WiperRainRange",
+        "DTC": "0x900100",
+        "Mask": "0x00000001"
+    },
+    {
+        "Bit": 1,
+        "Event": "WiperRainStale",
+        "DTC": "0x900101",
+        "Mask": "0x00000002"
+    },
+    {
+        "Bit": 2,
+        "Event": "WiperMotorFault",
+        "DTC": "0x900102",
+        "Mask": "0x00000004"
+    },
+    {
+        "Bit": 3,
+        "Event": "WiperInvalidMode",
+        "DTC": "0x900103",
+        "Mask": "0x00000008"
+    },
+    {
+        "Bit": 4,
+        "Event": "LightingAmbientRange",
+        "DTC": "0x900104",
+        "Mask": "0x00000010"
+    },
+    {
+        "Bit": 5,
+        "Event": "LightingAmbientStale",
+        "DTC": "0x900105",
+        "Mask": "0x00000020"
+    },
+    {
+        "Bit": 6,
+        "Event": "LightingInvalidMode",
+        "DTC": "0x900106",
+        "Mask": "0x00000040"
+    },
+    {
+        "Bit": 7,
+        "Event": "DoorFLRange",
+        "DTC": "0x900107",
+        "Mask": "0x00000080"
+    },
+    {
+        "Bit": 8,
+        "Event": "DoorFRRange",
+        "DTC": "0x900108",
+        "Mask": "0x00000100"
+    },
+    {
+        "Bit": 9,
+        "Event": "DoorRLRange",
+        "DTC": "0x900109",
+        "Mask": "0x00000200"
+    },
+    {
+        "Bit": 10,
+        "Event": "DoorRRRange",
+        "DTC": "0x90010A",
+        "Mask": "0x00000400"
+    },
+    {
+        "Bit": 11,
+        "Event": "DoorFLStale",
+        "DTC": "0x90010B",
+        "Mask": "0x00000800"
+    },
+    {
+        "Bit": 12,
+        "Event": "DoorFRStale",
+        "DTC": "0x90010C",
+        "Mask": "0x00001000"
+    },
+    {
+        "Bit": 13,
+        "Event": "DoorRLStale",
+        "DTC": "0x90010D",
+        "Mask": "0x00002000"
+    },
+    {
+        "Bit": 14,
+        "Event": "DoorRRStale",
+        "DTC": "0x90010E",
+        "Mask": "0x00004000"
+    }
+]

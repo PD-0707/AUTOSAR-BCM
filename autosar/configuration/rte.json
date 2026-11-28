@@ -3,6 +3,8 @@
     "Arxml": [
         "../arxml/BcmDataTypes.arxml",
         "../arxml/BcmInterfaces.arxml",
-        "../arxml/WiperControl.arxml"
+        "../arxml/WiperControl.arxml",
+        "../arxml/LightingControl.arxml",
+        "../arxml/DoorControl.arxml"
     ]
 }

@@ -1,0 +1,13 @@
+{
+  "Class": "Trace",
+  "Area": "OS",
+  "Size": 1024,
+  "Events": [
+    "TaskIdle_B",
+    "TaskIdle_E",
+    "BcmFastTask_B",
+    "BcmFastTask_E",
+    "BcmSlowTask_B",
+    "BcmSlowTask_E"
+  ]
+}

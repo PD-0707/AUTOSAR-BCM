@@ -1,0 +1,7 @@
+{
+    "repository": "https://github.com/autoas/as.git",
+    "commit": "dfe6e073a6e00be742db5c0ace6688d103d275f7",
+    "patch": "autoas_bcm.patch",
+    "configuration": "BCM",
+    "generated": "generated_snapshot"
+}

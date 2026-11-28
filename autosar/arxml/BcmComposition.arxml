@@ -1,0 +1,514 @@
+<?xml version='1.0' encoding='utf-8'?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0">
+    <AR-PACKAGES>
+        <AR-PACKAGE>
+            <SHORT-NAME>ComponentTypes</SHORT-NAME>
+            <ELEMENTS>
+                <COMPOSITION-SW-COMPONENT-TYPE>
+                    <SHORT-NAME>BcmComposition</SHORT-NAME>
+                    <PORTS>
+                        <R-PORT-PROTOTYPE>
+                            <SHORT-NAME>WiperControl_RainSensor_R</SHORT-NAME>
+                            <REQUIRED-COM-SPECS>
+                                <NONQUEUED-RECEIVER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/RainSensorIf/RainIntensity</DATA-ELEMENT-REF>
+                                </NONQUEUED-RECEIVER-COM-SPEC>
+                                <NONQUEUED-RECEIVER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/RainSensorIf/RainSampleTimeStamp</DATA-ELEMENT-REF>
+                                </NONQUEUED-RECEIVER-COM-SPEC>
+                                <NONQUEUED-RECEIVER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/RainSensorIf/RainSampleAvailable</DATA-ELEMENT-REF>
+                                </NONQUEUED-RECEIVER-COM-SPEC>
+                            </REQUIRED-COM-SPECS>
+                            <REQUIRED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/PortInterfaces/RainSensorIf</REQUIRED-INTERFACE-TREF>
+                        </R-PORT-PROTOTYPE>
+                        <R-PORT-PROTOTYPE>
+                            <SHORT-NAME>WiperControl_DriverInput_R</SHORT-NAME>
+                            <REQUIRED-COM-SPECS>
+                                <NONQUEUED-RECEIVER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/DriverInputIf/WiperMode</DATA-ELEMENT-REF>
+                                </NONQUEUED-RECEIVER-COM-SPEC>
+                                <NONQUEUED-RECEIVER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/DriverInputIf/ManualButtonState</DATA-ELEMENT-REF>
+                                </NONQUEUED-RECEIVER-COM-SPEC>
+                            </REQUIRED-COM-SPECS>
+                            <REQUIRED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/PortInterfaces/DriverInputIf</REQUIRED-INTERFACE-TREF>
+                        </R-PORT-PROTOTYPE>
+                        <R-PORT-PROTOTYPE>
+                            <SHORT-NAME>WiperControl_MotorFeedback_R</SHORT-NAME>
+                            <REQUIRED-COM-SPECS>
+                                <NONQUEUED-RECEIVER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/MotorFeedbackIf/MotorFault</DATA-ELEMENT-REF>
+                                </NONQUEUED-RECEIVER-COM-SPEC>
+                            </REQUIRED-COM-SPECS>
+                            <REQUIRED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/PortInterfaces/MotorFeedbackIf</REQUIRED-INTERFACE-TREF>
+                        </R-PORT-PROTOTYPE>
+                        <R-PORT-PROTOTYPE>
+                            <SHORT-NAME>WiperControl_DiagnosticCommand_R</SHORT-NAME>
+                            <REQUIRED-COM-SPECS>
+                                <NONQUEUED-RECEIVER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/DiagnosticCommandIf/ResetRequest</DATA-ELEMENT-REF>
+                                </NONQUEUED-RECEIVER-COM-SPEC>
+                            </REQUIRED-COM-SPECS>
+                            <REQUIRED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/PortInterfaces/DiagnosticCommandIf</REQUIRED-INTERFACE-TREF>
+                        </R-PORT-PROTOTYPE>
+                        <P-PORT-PROTOTYPE>
+                            <SHORT-NAME>WiperControl_WiperCommand_P</SHORT-NAME>
+                            <PROVIDED-COM-SPECS>
+                                <NONQUEUED-SENDER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/WiperCommandIf/MotorRequest</DATA-ELEMENT-REF>
+                                </NONQUEUED-SENDER-COM-SPEC>
+                            </PROVIDED-COM-SPECS>
+                            <PROVIDED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/PortInterfaces/WiperCommandIf</PROVIDED-INTERFACE-TREF>
+                        </P-PORT-PROTOTYPE>
+                        <P-PORT-PROTOTYPE>
+                            <SHORT-NAME>WiperControl_WiperStatus_P</SHORT-NAME>
+                            <PROVIDED-COM-SPECS>
+                                <NONQUEUED-SENDER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/WiperStatusIf/HealthStatus</DATA-ELEMENT-REF>
+                                </NONQUEUED-SENDER-COM-SPEC>
+                                <NONQUEUED-SENDER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/WiperStatusIf/RainRangeFault</DATA-ELEMENT-REF>
+                                </NONQUEUED-SENDER-COM-SPEC>
+                                <NONQUEUED-SENDER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/WiperStatusIf/RainStaleFault</DATA-ELEMENT-REF>
+                                </NONQUEUED-SENDER-COM-SPEC>
+                                <NONQUEUED-SENDER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/WiperStatusIf/MotorFaultLatched</DATA-ELEMENT-REF>
+                                </NONQUEUED-SENDER-COM-SPEC>
+                                <NONQUEUED-SENDER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/WiperStatusIf/InvalidModeFault</DATA-ELEMENT-REF>
+                                </NONQUEUED-SENDER-COM-SPEC>
+                            </PROVIDED-COM-SPECS>
+                            <PROVIDED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/PortInterfaces/WiperStatusIf</PROVIDED-INTERFACE-TREF>
+                        </P-PORT-PROTOTYPE>
+                        <R-PORT-PROTOTYPE>
+                            <SHORT-NAME>WiperControl_SystemTime_R</SHORT-NAME>
+                            <REQUIRED-COM-SPECS>
+                                <NONQUEUED-RECEIVER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/SystemTimeIf/CurrentTimeMs</DATA-ELEMENT-REF>
+                                </NONQUEUED-RECEIVER-COM-SPEC>
+                            </REQUIRED-COM-SPECS>
+                            <REQUIRED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/PortInterfaces/SystemTimeIf</REQUIRED-INTERFACE-TREF>
+                        </R-PORT-PROTOTYPE>
+                        <R-PORT-PROTOTYPE>
+                            <SHORT-NAME>LightingControl_AmbientLight_R</SHORT-NAME>
+                            <REQUIRED-COM-SPECS>
+                                <NONQUEUED-RECEIVER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/AmbientLightIf/AmbientLight</DATA-ELEMENT-REF>
+                                </NONQUEUED-RECEIVER-COM-SPEC>
+                                <NONQUEUED-RECEIVER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/AmbientLightIf/SampleTimeStamp</DATA-ELEMENT-REF>
+                                </NONQUEUED-RECEIVER-COM-SPEC>
+                                <NONQUEUED-RECEIVER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/AmbientLightIf/SampleAvailable</DATA-ELEMENT-REF>
+                                </NONQUEUED-RECEIVER-COM-SPEC>
+                            </REQUIRED-COM-SPECS>
+                            <REQUIRED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/PortInterfaces/AmbientLightIf</REQUIRED-INTERFACE-TREF>
+                        </R-PORT-PROTOTYPE>
+                        <R-PORT-PROTOTYPE>
+                            <SHORT-NAME>LightingControl_LightingMode_R</SHORT-NAME>
+                            <REQUIRED-COM-SPECS>
+                                <NONQUEUED-RECEIVER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/LightingModeIf/LightingMode</DATA-ELEMENT-REF>
+                                </NONQUEUED-RECEIVER-COM-SPEC>
+                            </REQUIRED-COM-SPECS>
+                            <REQUIRED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/PortInterfaces/LightingModeIf</REQUIRED-INTERFACE-TREF>
+                        </R-PORT-PROTOTYPE>
+                        <R-PORT-PROTOTYPE>
+                            <SHORT-NAME>LightingControl_LightingTime_R</SHORT-NAME>
+                            <REQUIRED-COM-SPECS>
+                                <NONQUEUED-RECEIVER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/SystemTimeIf/CurrentTimeMs</DATA-ELEMENT-REF>
+                                </NONQUEUED-RECEIVER-COM-SPEC>
+                            </REQUIRED-COM-SPECS>
+                            <REQUIRED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/PortInterfaces/SystemTimeIf</REQUIRED-INTERFACE-TREF>
+                        </R-PORT-PROTOTYPE>
+                        <P-PORT-PROTOTYPE>
+                            <SHORT-NAME>LightingControl_HeadlightCommand_P</SHORT-NAME>
+                            <PROVIDED-COM-SPECS>
+                                <NONQUEUED-SENDER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/HeadlightCommandIf/HeadlightRequest</DATA-ELEMENT-REF>
+                                </NONQUEUED-SENDER-COM-SPEC>
+                            </PROVIDED-COM-SPECS>
+                            <PROVIDED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/PortInterfaces/HeadlightCommandIf</PROVIDED-INTERFACE-TREF>
+                        </P-PORT-PROTOTYPE>
+                        <P-PORT-PROTOTYPE>
+                            <SHORT-NAME>LightingControl_LightingStatus_P</SHORT-NAME>
+                            <PROVIDED-COM-SPECS>
+                                <NONQUEUED-SENDER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/LightingStatusIf/RangeFault</DATA-ELEMENT-REF>
+                                </NONQUEUED-SENDER-COM-SPEC>
+                                <NONQUEUED-SENDER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/LightingStatusIf/StaleFault</DATA-ELEMENT-REF>
+                                </NONQUEUED-SENDER-COM-SPEC>
+                                <NONQUEUED-SENDER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/LightingStatusIf/InvalidModeFault</DATA-ELEMENT-REF>
+                                </NONQUEUED-SENDER-COM-SPEC>
+                            </PROVIDED-COM-SPECS>
+                            <PROVIDED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/PortInterfaces/LightingStatusIf</PROVIDED-INTERFACE-TREF>
+                        </P-PORT-PROTOTYPE>
+                        <R-PORT-PROTOTYPE>
+                            <SHORT-NAME>DoorControl_DoorFL_R</SHORT-NAME>
+                            <REQUIRED-COM-SPECS>
+                                <NONQUEUED-RECEIVER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/DoorSensorIf/RawState</DATA-ELEMENT-REF>
+                                </NONQUEUED-RECEIVER-COM-SPEC>
+                                <NONQUEUED-RECEIVER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/DoorSensorIf/SampleTimeStamp</DATA-ELEMENT-REF>
+                                </NONQUEUED-RECEIVER-COM-SPEC>
+                                <NONQUEUED-RECEIVER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/DoorSensorIf/SampleAvailable</DATA-ELEMENT-REF>
+                                </NONQUEUED-RECEIVER-COM-SPEC>
+                            </REQUIRED-COM-SPECS>
+                            <REQUIRED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/PortInterfaces/DoorSensorIf</REQUIRED-INTERFACE-TREF>
+                        </R-PORT-PROTOTYPE>
+                        <R-PORT-PROTOTYPE>
+                            <SHORT-NAME>DoorControl_DoorFR_R</SHORT-NAME>
+                            <REQUIRED-COM-SPECS>
+                                <NONQUEUED-RECEIVER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/DoorSensorIf/RawState</DATA-ELEMENT-REF>
+                                </NONQUEUED-RECEIVER-COM-SPEC>
+                                <NONQUEUED-RECEIVER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/DoorSensorIf/SampleTimeStamp</DATA-ELEMENT-REF>
+                                </NONQUEUED-RECEIVER-COM-SPEC>
+                                <NONQUEUED-RECEIVER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/DoorSensorIf/SampleAvailable</DATA-ELEMENT-REF>
+                                </NONQUEUED-RECEIVER-COM-SPEC>
+                            </REQUIRED-COM-SPECS>
+                            <REQUIRED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/PortInterfaces/DoorSensorIf</REQUIRED-INTERFACE-TREF>
+                        </R-PORT-PROTOTYPE>
+                        <R-PORT-PROTOTYPE>
+                            <SHORT-NAME>DoorControl_DoorRL_R</SHORT-NAME>
+                            <REQUIRED-COM-SPECS>
+                                <NONQUEUED-RECEIVER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/DoorSensorIf/RawState</DATA-ELEMENT-REF>
+                                </NONQUEUED-RECEIVER-COM-SPEC>
+                                <NONQUEUED-RECEIVER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/DoorSensorIf/SampleTimeStamp</DATA-ELEMENT-REF>
+                                </NONQUEUED-RECEIVER-COM-SPEC>
+                                <NONQUEUED-RECEIVER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/DoorSensorIf/SampleAvailable</DATA-ELEMENT-REF>
+                                </NONQUEUED-RECEIVER-COM-SPEC>
+                            </REQUIRED-COM-SPECS>
+                            <REQUIRED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/PortInterfaces/DoorSensorIf</REQUIRED-INTERFACE-TREF>
+                        </R-PORT-PROTOTYPE>
+                        <R-PORT-PROTOTYPE>
+                            <SHORT-NAME>DoorControl_DoorRR_R</SHORT-NAME>
+                            <REQUIRED-COM-SPECS>
+                                <NONQUEUED-RECEIVER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/DoorSensorIf/RawState</DATA-ELEMENT-REF>
+                                </NONQUEUED-RECEIVER-COM-SPEC>
+                                <NONQUEUED-RECEIVER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/DoorSensorIf/SampleTimeStamp</DATA-ELEMENT-REF>
+                                </NONQUEUED-RECEIVER-COM-SPEC>
+                                <NONQUEUED-RECEIVER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/DoorSensorIf/SampleAvailable</DATA-ELEMENT-REF>
+                                </NONQUEUED-RECEIVER-COM-SPEC>
+                            </REQUIRED-COM-SPECS>
+                            <REQUIRED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/PortInterfaces/DoorSensorIf</REQUIRED-INTERFACE-TREF>
+                        </R-PORT-PROTOTYPE>
+                        <R-PORT-PROTOTYPE>
+                            <SHORT-NAME>DoorControl_VehicleState_R</SHORT-NAME>
+                            <REQUIRED-COM-SPECS>
+                                <NONQUEUED-RECEIVER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/VehicleStateIf/VehicleMoving</DATA-ELEMENT-REF>
+                                </NONQUEUED-RECEIVER-COM-SPEC>
+                            </REQUIRED-COM-SPECS>
+                            <REQUIRED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/PortInterfaces/VehicleStateIf</REQUIRED-INTERFACE-TREF>
+                        </R-PORT-PROTOTYPE>
+                        <R-PORT-PROTOTYPE>
+                            <SHORT-NAME>DoorControl_DoorTime_R</SHORT-NAME>
+                            <REQUIRED-COM-SPECS>
+                                <NONQUEUED-RECEIVER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/SystemTimeIf/CurrentTimeMs</DATA-ELEMENT-REF>
+                                </NONQUEUED-RECEIVER-COM-SPEC>
+                            </REQUIRED-COM-SPECS>
+                            <REQUIRED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/PortInterfaces/SystemTimeIf</REQUIRED-INTERFACE-TREF>
+                        </R-PORT-PROTOTYPE>
+                        <P-PORT-PROTOTYPE>
+                            <SHORT-NAME>DoorControl_DoorStatus_P</SHORT-NAME>
+                            <PROVIDED-COM-SPECS>
+                                <NONQUEUED-SENDER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/DoorStatusIf/FrontLeftStatus</DATA-ELEMENT-REF>
+                                </NONQUEUED-SENDER-COM-SPEC>
+                                <NONQUEUED-SENDER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/DoorStatusIf/FrontRightStatus</DATA-ELEMENT-REF>
+                                </NONQUEUED-SENDER-COM-SPEC>
+                                <NONQUEUED-SENDER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/DoorStatusIf/RearLeftStatus</DATA-ELEMENT-REF>
+                                </NONQUEUED-SENDER-COM-SPEC>
+                                <NONQUEUED-SENDER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/DoorStatusIf/RearRightStatus</DATA-ELEMENT-REF>
+                                </NONQUEUED-SENDER-COM-SPEC>
+                                <NONQUEUED-SENDER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/DoorStatusIf/OpenDoorMask</DATA-ELEMENT-REF>
+                                </NONQUEUED-SENDER-COM-SPEC>
+                                <NONQUEUED-SENDER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/DoorStatusIf/UnknownDoorMask</DATA-ELEMENT-REF>
+                                </NONQUEUED-SENDER-COM-SPEC>
+                                <NONQUEUED-SENDER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/DoorStatusIf/AnyDoorOpen</DATA-ELEMENT-REF>
+                                </NONQUEUED-SENDER-COM-SPEC>
+                            </PROVIDED-COM-SPECS>
+                            <PROVIDED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/PortInterfaces/DoorStatusIf</PROVIDED-INTERFACE-TREF>
+                        </P-PORT-PROTOTYPE>
+                        <P-PORT-PROTOTYPE>
+                            <SHORT-NAME>DoorControl_DoorCommand_P</SHORT-NAME>
+                            <PROVIDED-COM-SPECS>
+                                <NONQUEUED-SENDER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/DoorCommandIf/DoorAjarWarning</DATA-ELEMENT-REF>
+                                </NONQUEUED-SENDER-COM-SPEC>
+                                <NONQUEUED-SENDER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/DoorCommandIf/InteriorLightRequest</DATA-ELEMENT-REF>
+                                </NONQUEUED-SENDER-COM-SPEC>
+                            </PROVIDED-COM-SPECS>
+                            <PROVIDED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/PortInterfaces/DoorCommandIf</PROVIDED-INTERFACE-TREF>
+                        </P-PORT-PROTOTYPE>
+                        <P-PORT-PROTOTYPE>
+                            <SHORT-NAME>DoorControl_DoorDiagnostic_P</SHORT-NAME>
+                            <PROVIDED-COM-SPECS>
+                                <NONQUEUED-SENDER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/DoorDiagnosticIf/RangeFaultMask</DATA-ELEMENT-REF>
+                                </NONQUEUED-SENDER-COM-SPEC>
+                                <NONQUEUED-SENDER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/DoorDiagnosticIf/StaleFaultMask</DATA-ELEMENT-REF>
+                                </NONQUEUED-SENDER-COM-SPEC>
+                                <NONQUEUED-SENDER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/DoorDiagnosticIf/BatterySaverActive</DATA-ELEMENT-REF>
+                                </NONQUEUED-SENDER-COM-SPEC>
+                            </PROVIDED-COM-SPECS>
+                            <PROVIDED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/PortInterfaces/DoorDiagnosticIf</PROVIDED-INTERFACE-TREF>
+                        </P-PORT-PROTOTYPE>
+                    </PORTS>
+                    <COMPONENTS>
+                        <SW-COMPONENT-PROTOTYPE>
+                            <SHORT-NAME>WiperControlInstance</SHORT-NAME>
+                            <TYPE-TREF DEST="APPLICATION-SW-COMPONENT-TYPE">/ComponentTypes/WiperControl</TYPE-TREF>
+                        </SW-COMPONENT-PROTOTYPE>
+                        <SW-COMPONENT-PROTOTYPE>
+                            <SHORT-NAME>LightingControlInstance</SHORT-NAME>
+                            <TYPE-TREF DEST="APPLICATION-SW-COMPONENT-TYPE">/ComponentTypes/LightingControl</TYPE-TREF>
+                        </SW-COMPONENT-PROTOTYPE>
+                        <SW-COMPONENT-PROTOTYPE>
+                            <SHORT-NAME>DoorControlInstance</SHORT-NAME>
+                            <TYPE-TREF DEST="APPLICATION-SW-COMPONENT-TYPE">/ComponentTypes/DoorControl</TYPE-TREF>
+                        </SW-COMPONENT-PROTOTYPE>
+                    </COMPONENTS>
+                    <CONNECTORS>
+                        <DELEGATION-SW-CONNECTOR>
+                            <SHORT-NAME>Delegate_WiperControl_RainSensor_R</SHORT-NAME>
+                            <INNER-PORT-IREF>
+                                <R-PORT-IN-COMPOSITION-INSTANCE-REF>
+                                    <CONTEXT-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">/ComponentTypes/BcmComposition/WiperControlInstance</CONTEXT-COMPONENT-REF>
+                                    <TARGET-R-PORT-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/WiperControl/RainSensor_R</TARGET-R-PORT-REF>
+                                </R-PORT-IN-COMPOSITION-INSTANCE-REF>
+                            </INNER-PORT-IREF>
+                            <OUTER-PORT-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/BcmComposition/WiperControl_RainSensor_R</OUTER-PORT-REF>
+                        </DELEGATION-SW-CONNECTOR>
+                        <DELEGATION-SW-CONNECTOR>
+                            <SHORT-NAME>Delegate_WiperControl_DriverInput_R</SHORT-NAME>
+                            <INNER-PORT-IREF>
+                                <R-PORT-IN-COMPOSITION-INSTANCE-REF>
+                                    <CONTEXT-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">/ComponentTypes/BcmComposition/WiperControlInstance</CONTEXT-COMPONENT-REF>
+                                    <TARGET-R-PORT-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/WiperControl/DriverInput_R</TARGET-R-PORT-REF>
+                                </R-PORT-IN-COMPOSITION-INSTANCE-REF>
+                            </INNER-PORT-IREF>
+                            <OUTER-PORT-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/BcmComposition/WiperControl_DriverInput_R</OUTER-PORT-REF>
+                        </DELEGATION-SW-CONNECTOR>
+                        <DELEGATION-SW-CONNECTOR>
+                            <SHORT-NAME>Delegate_WiperControl_MotorFeedback_R</SHORT-NAME>
+                            <INNER-PORT-IREF>
+                                <R-PORT-IN-COMPOSITION-INSTANCE-REF>
+                                    <CONTEXT-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">/ComponentTypes/BcmComposition/WiperControlInstance</CONTEXT-COMPONENT-REF>
+                                    <TARGET-R-PORT-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/WiperControl/MotorFeedback_R</TARGET-R-PORT-REF>
+                                </R-PORT-IN-COMPOSITION-INSTANCE-REF>
+                            </INNER-PORT-IREF>
+                            <OUTER-PORT-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/BcmComposition/WiperControl_MotorFeedback_R</OUTER-PORT-REF>
+                        </DELEGATION-SW-CONNECTOR>
+                        <DELEGATION-SW-CONNECTOR>
+                            <SHORT-NAME>Delegate_WiperControl_DiagnosticCommand_R</SHORT-NAME>
+                            <INNER-PORT-IREF>
+                                <R-PORT-IN-COMPOSITION-INSTANCE-REF>
+                                    <CONTEXT-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">/ComponentTypes/BcmComposition/WiperControlInstance</CONTEXT-COMPONENT-REF>
+                                    <TARGET-R-PORT-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/WiperControl/DiagnosticCommand_R</TARGET-R-PORT-REF>
+                                </R-PORT-IN-COMPOSITION-INSTANCE-REF>
+                            </INNER-PORT-IREF>
+                            <OUTER-PORT-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/BcmComposition/WiperControl_DiagnosticCommand_R</OUTER-PORT-REF>
+                        </DELEGATION-SW-CONNECTOR>
+                        <DELEGATION-SW-CONNECTOR>
+                            <SHORT-NAME>Delegate_WiperControl_WiperCommand_P</SHORT-NAME>
+                            <INNER-PORT-IREF>
+                                <P-PORT-IN-COMPOSITION-INSTANCE-REF>
+                                    <CONTEXT-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">/ComponentTypes/BcmComposition/WiperControlInstance</CONTEXT-COMPONENT-REF>
+                                    <TARGET-P-PORT-REF DEST="P-PORT-PROTOTYPE">/ComponentTypes/WiperControl/WiperCommand_P</TARGET-P-PORT-REF>
+                                </P-PORT-IN-COMPOSITION-INSTANCE-REF>
+                            </INNER-PORT-IREF>
+                            <OUTER-PORT-REF DEST="P-PORT-PROTOTYPE">/ComponentTypes/BcmComposition/WiperControl_WiperCommand_P</OUTER-PORT-REF>
+                        </DELEGATION-SW-CONNECTOR>
+                        <DELEGATION-SW-CONNECTOR>
+                            <SHORT-NAME>Delegate_WiperControl_WiperStatus_P</SHORT-NAME>
+                            <INNER-PORT-IREF>
+                                <P-PORT-IN-COMPOSITION-INSTANCE-REF>
+                                    <CONTEXT-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">/ComponentTypes/BcmComposition/WiperControlInstance</CONTEXT-COMPONENT-REF>
+                                    <TARGET-P-PORT-REF DEST="P-PORT-PROTOTYPE">/ComponentTypes/WiperControl/WiperStatus_P</TARGET-P-PORT-REF>
+                                </P-PORT-IN-COMPOSITION-INSTANCE-REF>
+                            </INNER-PORT-IREF>
+                            <OUTER-PORT-REF DEST="P-PORT-PROTOTYPE">/ComponentTypes/BcmComposition/WiperControl_WiperStatus_P</OUTER-PORT-REF>
+                        </DELEGATION-SW-CONNECTOR>
+                        <DELEGATION-SW-CONNECTOR>
+                            <SHORT-NAME>Delegate_WiperControl_SystemTime_R</SHORT-NAME>
+                            <INNER-PORT-IREF>
+                                <R-PORT-IN-COMPOSITION-INSTANCE-REF>
+                                    <CONTEXT-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">/ComponentTypes/BcmComposition/WiperControlInstance</CONTEXT-COMPONENT-REF>
+                                    <TARGET-R-PORT-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/WiperControl/SystemTime_R</TARGET-R-PORT-REF>
+                                </R-PORT-IN-COMPOSITION-INSTANCE-REF>
+                            </INNER-PORT-IREF>
+                            <OUTER-PORT-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/BcmComposition/WiperControl_SystemTime_R</OUTER-PORT-REF>
+                        </DELEGATION-SW-CONNECTOR>
+                        <DELEGATION-SW-CONNECTOR>
+                            <SHORT-NAME>Delegate_LightingControl_AmbientLight_R</SHORT-NAME>
+                            <INNER-PORT-IREF>
+                                <R-PORT-IN-COMPOSITION-INSTANCE-REF>
+                                    <CONTEXT-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">/ComponentTypes/BcmComposition/LightingControlInstance</CONTEXT-COMPONENT-REF>
+                                    <TARGET-R-PORT-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/LightingControl/AmbientLight_R</TARGET-R-PORT-REF>
+                                </R-PORT-IN-COMPOSITION-INSTANCE-REF>
+                            </INNER-PORT-IREF>
+                            <OUTER-PORT-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/BcmComposition/LightingControl_AmbientLight_R</OUTER-PORT-REF>
+                        </DELEGATION-SW-CONNECTOR>
+                        <DELEGATION-SW-CONNECTOR>
+                            <SHORT-NAME>Delegate_LightingControl_LightingMode_R</SHORT-NAME>
+                            <INNER-PORT-IREF>
+                                <R-PORT-IN-COMPOSITION-INSTANCE-REF>
+                                    <CONTEXT-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">/ComponentTypes/BcmComposition/LightingControlInstance</CONTEXT-COMPONENT-REF>
+                                    <TARGET-R-PORT-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/LightingControl/LightingMode_R</TARGET-R-PORT-REF>
+                                </R-PORT-IN-COMPOSITION-INSTANCE-REF>
+                            </INNER-PORT-IREF>
+                            <OUTER-PORT-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/BcmComposition/LightingControl_LightingMode_R</OUTER-PORT-REF>
+                        </DELEGATION-SW-CONNECTOR>
+                        <DELEGATION-SW-CONNECTOR>
+                            <SHORT-NAME>Delegate_LightingControl_LightingTime_R</SHORT-NAME>
+                            <INNER-PORT-IREF>
+                                <R-PORT-IN-COMPOSITION-INSTANCE-REF>
+                                    <CONTEXT-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">/ComponentTypes/BcmComposition/LightingControlInstance</CONTEXT-COMPONENT-REF>
+                                    <TARGET-R-PORT-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/LightingControl/LightingTime_R</TARGET-R-PORT-REF>
+                                </R-PORT-IN-COMPOSITION-INSTANCE-REF>
+                            </INNER-PORT-IREF>
+                            <OUTER-PORT-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/BcmComposition/LightingControl_LightingTime_R</OUTER-PORT-REF>
+                        </DELEGATION-SW-CONNECTOR>
+                        <DELEGATION-SW-CONNECTOR>
+                            <SHORT-NAME>Delegate_LightingControl_HeadlightCommand_P</SHORT-NAME>
+                            <INNER-PORT-IREF>
+                                <P-PORT-IN-COMPOSITION-INSTANCE-REF>
+                                    <CONTEXT-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">/ComponentTypes/BcmComposition/LightingControlInstance</CONTEXT-COMPONENT-REF>
+                                    <TARGET-P-PORT-REF DEST="P-PORT-PROTOTYPE">/ComponentTypes/LightingControl/HeadlightCommand_P</TARGET-P-PORT-REF>
+                                </P-PORT-IN-COMPOSITION-INSTANCE-REF>
+                            </INNER-PORT-IREF>
+                            <OUTER-PORT-REF DEST="P-PORT-PROTOTYPE">/ComponentTypes/BcmComposition/LightingControl_HeadlightCommand_P</OUTER-PORT-REF>
+                        </DELEGATION-SW-CONNECTOR>
+                        <DELEGATION-SW-CONNECTOR>
+                            <SHORT-NAME>Delegate_LightingControl_LightingStatus_P</SHORT-NAME>
+                            <INNER-PORT-IREF>
+                                <P-PORT-IN-COMPOSITION-INSTANCE-REF>
+                                    <CONTEXT-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">/ComponentTypes/BcmComposition/LightingControlInstance</CONTEXT-COMPONENT-REF>
+                                    <TARGET-P-PORT-REF DEST="P-PORT-PROTOTYPE">/ComponentTypes/LightingControl/LightingStatus_P</TARGET-P-PORT-REF>
+                                </P-PORT-IN-COMPOSITION-INSTANCE-REF>
+                            </INNER-PORT-IREF>
+                            <OUTER-PORT-REF DEST="P-PORT-PROTOTYPE">/ComponentTypes/BcmComposition/LightingControl_LightingStatus_P</OUTER-PORT-REF>
+                        </DELEGATION-SW-CONNECTOR>
+                        <DELEGATION-SW-CONNECTOR>
+                            <SHORT-NAME>Delegate_DoorControl_DoorFL_R</SHORT-NAME>
+                            <INNER-PORT-IREF>
+                                <R-PORT-IN-COMPOSITION-INSTANCE-REF>
+                                    <CONTEXT-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">/ComponentTypes/BcmComposition/DoorControlInstance</CONTEXT-COMPONENT-REF>
+                                    <TARGET-R-PORT-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/DoorControl/DoorFL_R</TARGET-R-PORT-REF>
+                                </R-PORT-IN-COMPOSITION-INSTANCE-REF>
+                            </INNER-PORT-IREF>
+                            <OUTER-PORT-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/BcmComposition/DoorControl_DoorFL_R</OUTER-PORT-REF>
+                        </DELEGATION-SW-CONNECTOR>
+                        <DELEGATION-SW-CONNECTOR>
+                            <SHORT-NAME>Delegate_DoorControl_DoorFR_R</SHORT-NAME>
+                            <INNER-PORT-IREF>
+                                <R-PORT-IN-COMPOSITION-INSTANCE-REF>
+                                    <CONTEXT-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">/ComponentTypes/BcmComposition/DoorControlInstance</CONTEXT-COMPONENT-REF>
+                                    <TARGET-R-PORT-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/DoorControl/DoorFR_R</TARGET-R-PORT-REF>
+                                </R-PORT-IN-COMPOSITION-INSTANCE-REF>
+                            </INNER-PORT-IREF>
+                            <OUTER-PORT-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/BcmComposition/DoorControl_DoorFR_R</OUTER-PORT-REF>
+                        </DELEGATION-SW-CONNECTOR>
+                        <DELEGATION-SW-CONNECTOR>
+                            <SHORT-NAME>Delegate_DoorControl_DoorRL_R</SHORT-NAME>
+                            <INNER-PORT-IREF>
+                                <R-PORT-IN-COMPOSITION-INSTANCE-REF>
+                                    <CONTEXT-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">/ComponentTypes/BcmComposition/DoorControlInstance</CONTEXT-COMPONENT-REF>
+                                    <TARGET-R-PORT-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/DoorControl/DoorRL_R</TARGET-R-PORT-REF>
+                                </R-PORT-IN-COMPOSITION-INSTANCE-REF>
+                            </INNER-PORT-IREF>
+                            <OUTER-PORT-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/BcmComposition/DoorControl_DoorRL_R</OUTER-PORT-REF>
+                        </DELEGATION-SW-CONNECTOR>
+                        <DELEGATION-SW-CONNECTOR>
+                            <SHORT-NAME>Delegate_DoorControl_DoorRR_R</SHORT-NAME>
+                            <INNER-PORT-IREF>
+                                <R-PORT-IN-COMPOSITION-INSTANCE-REF>
+                                    <CONTEXT-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">/ComponentTypes/BcmComposition/DoorControlInstance</CONTEXT-COMPONENT-REF>
+                                    <TARGET-R-PORT-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/DoorControl/DoorRR_R</TARGET-R-PORT-REF>
+                                </R-PORT-IN-COMPOSITION-INSTANCE-REF>
+                            </INNER-PORT-IREF>
+                            <OUTER-PORT-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/BcmComposition/DoorControl_DoorRR_R</OUTER-PORT-REF>
+                        </DELEGATION-SW-CONNECTOR>
+                        <DELEGATION-SW-CONNECTOR>
+                            <SHORT-NAME>Delegate_DoorControl_VehicleState_R</SHORT-NAME>
+                            <INNER-PORT-IREF>
+                                <R-PORT-IN-COMPOSITION-INSTANCE-REF>
+                                    <CONTEXT-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">/ComponentTypes/BcmComposition/DoorControlInstance</CONTEXT-COMPONENT-REF>
+                                    <TARGET-R-PORT-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/DoorControl/VehicleState_R</TARGET-R-PORT-REF>
+                                </R-PORT-IN-COMPOSITION-INSTANCE-REF>
+                            </INNER-PORT-IREF>
+                            <OUTER-PORT-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/BcmComposition/DoorControl_VehicleState_R</OUTER-PORT-REF>
+                        </DELEGATION-SW-CONNECTOR>
+                        <DELEGATION-SW-CONNECTOR>
+                            <SHORT-NAME>Delegate_DoorControl_DoorTime_R</SHORT-NAME>
+                            <INNER-PORT-IREF>
+                                <R-PORT-IN-COMPOSITION-INSTANCE-REF>
+                                    <CONTEXT-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">/ComponentTypes/BcmComposition/DoorControlInstance</CONTEXT-COMPONENT-REF>
+                                    <TARGET-R-PORT-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/DoorControl/DoorTime_R</TARGET-R-PORT-REF>
+                                </R-PORT-IN-COMPOSITION-INSTANCE-REF>
+                            </INNER-PORT-IREF>
+                            <OUTER-PORT-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/BcmComposition/DoorControl_DoorTime_R</OUTER-PORT-REF>
+                        </DELEGATION-SW-CONNECTOR>
+                        <DELEGATION-SW-CONNECTOR>
+                            <SHORT-NAME>Delegate_DoorControl_DoorStatus_P</SHORT-NAME>
+                            <INNER-PORT-IREF>
+                                <P-PORT-IN-COMPOSITION-INSTANCE-REF>
+                                    <CONTEXT-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">/ComponentTypes/BcmComposition/DoorControlInstance</CONTEXT-COMPONENT-REF>
+                                    <TARGET-P-PORT-REF DEST="P-PORT-PROTOTYPE">/ComponentTypes/DoorControl/DoorStatus_P</TARGET-P-PORT-REF>
+                                </P-PORT-IN-COMPOSITION-INSTANCE-REF>
+                            </INNER-PORT-IREF>
+                            <OUTER-PORT-REF DEST="P-PORT-PROTOTYPE">/ComponentTypes/BcmComposition/DoorControl_DoorStatus_P</OUTER-PORT-REF>
+                        </DELEGATION-SW-CONNECTOR>
+                        <DELEGATION-SW-CONNECTOR>
+                            <SHORT-NAME>Delegate_DoorControl_DoorCommand_P</SHORT-NAME>
+                            <INNER-PORT-IREF>
+                                <P-PORT-IN-COMPOSITION-INSTANCE-REF>
+                                    <CONTEXT-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">/ComponentTypes/BcmComposition/DoorControlInstance</CONTEXT-COMPONENT-REF>
+                                    <TARGET-P-PORT-REF DEST="P-PORT-PROTOTYPE">/ComponentTypes/DoorControl/DoorCommand_P</TARGET-P-PORT-REF>
+                                </P-PORT-IN-COMPOSITION-INSTANCE-REF>
+                            </INNER-PORT-IREF>
+                            <OUTER-PORT-REF DEST="P-PORT-PROTOTYPE">/ComponentTypes/BcmComposition/DoorControl_DoorCommand_P</OUTER-PORT-REF>
+                        </DELEGATION-SW-CONNECTOR>
+                        <DELEGATION-SW-CONNECTOR>
+                            <SHORT-NAME>Delegate_DoorControl_DoorDiagnostic_P</SHORT-NAME>
+                            <INNER-PORT-IREF>
+                                <P-PORT-IN-COMPOSITION-INSTANCE-REF>
+                                    <CONTEXT-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">/ComponentTypes/BcmComposition/DoorControlInstance</CONTEXT-COMPONENT-REF>
+                                    <TARGET-P-PORT-REF DEST="P-PORT-PROTOTYPE">/ComponentTypes/DoorControl/DoorDiagnostic_P</TARGET-P-PORT-REF>
+                                </P-PORT-IN-COMPOSITION-INSTANCE-REF>
+                            </INNER-PORT-IREF>
+                            <OUTER-PORT-REF DEST="P-PORT-PROTOTYPE">/ComponentTypes/BcmComposition/DoorControl_DoorDiagnostic_P</OUTER-PORT-REF>
+                        </DELEGATION-SW-CONNECTOR>
+                    </CONNECTORS>
+                </COMPOSITION-SW-COMPONENT-TYPE>
+            </ELEMENTS>
+        </AR-PACKAGE>
+    </AR-PACKAGES>
+</AUTOSAR>

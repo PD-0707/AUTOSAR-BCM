@@ -1,0 +1,79 @@
+{
+    "Class": "Os",
+    "Status": "EXTENDED",
+    "CPU_CORE_NUMBER": 1,
+    "StartupHook": true,
+    "ErrorHook": true,
+    "ShutdownHook": false,
+    "PreTaskHook": false,
+    "PostTaskHook": false,
+    "TaskList": [
+        {
+            "Name": "TaskIdle",
+            "Priority": 0,
+            "Activation": 1,
+            "StackSize": 1024,
+            "Schedule": "FULL",
+            "AutoStart": true
+        },
+        {
+            "Name": "BcmFastTask",
+            "Priority": 3,
+            "Activation": 1,
+            "StackSize": 4096,
+            "Schedule": "FULL",
+            "AutoStart": false,
+            "ResourceList": [
+                {
+                    "Name": "BcmResource"
+                }
+            ]
+        },
+        {
+            "Name": "BcmSlowTask",
+            "Priority": 2,
+            "Activation": 1,
+            "StackSize": 4096,
+            "Schedule": "FULL",
+            "AutoStart": false,
+            "ResourceList": [
+                {
+                    "Name": "BcmResource"
+                }
+            ]
+        }
+    ],
+    "ResourceList": [
+        {
+            "Name": "BcmResource"
+        }
+    ],
+    "CounterList": [
+        {
+            "Name": "BcmSystemCounter",
+            "MaxAllowed": 65535,
+            "TicksPerBase": 1,
+            "MinCycle": 1
+        }
+    ],
+    "AlarmList": [
+        {
+            "Name": "BcmFastAlarm",
+            "Driver": "BcmSystemCounter",
+            "Action": "ACTIVATETASK",
+            "Task": "BcmFastTask",
+            "AutoStart": true,
+            "StartTime": 10,
+            "Period": 10
+        },
+        {
+            "Name": "BcmSlowAlarm",
+            "Driver": "BcmSystemCounter",
+            "Action": "ACTIVATETASK",
+            "Task": "BcmSlowTask",
+            "AutoStart": true,
+            "StartTime": 100,
+            "Period": 100
+        }
+    ]
+}

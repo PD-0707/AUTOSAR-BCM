@@ -1,0 +1,507 @@
+diff --git a/app/app/SConscript b/app/app/SConscript
+index a3f6412..ddfce0b 100644
+--- a/app/app/SConscript
++++ b/app/app/SConscript
+@@ -417,3 +417,108 @@ class ApplicationE2EDemoRx(ApplicationE2EDemo):
+     configDir = "DemoRx"
+     configs = configsE2ERx
+     sources = sourcesE2ERx
++
++
++# BCM APPLICATION INTEGRATION
++
++# BCM APPLICATION INTEGRATION
++
++# BCM APPLICATION INTEGRATION
++@register_application
++class ApplicationBcmApp(ApplicationApp):
++
++    def config(self):
++
++        bcmDir = os.path.join(CWD, "config", "BCM")
++
++        self.libsForApp = {}
++
++        for name in ["Com", "CanIf", "PduR", "CanTp", "Dcm", "Dem", "NvM"]:
++
++            path = os.path.join(
++                bcmDir, name + ".json"
++            )
++
++            if not os.path.isfile(path):
++                raise RuntimeError(
++                    "Missing BCM configuration: " + path
++                )
++
++            self.libsForApp[name] = [File(path)]
++
++        super().config()
++
++        self.Append(CPPDEFINES=[
++            "USE_CAN",
++            "USE_STD_DEBUG"
++        ])
++
++        self.LIBS.append("Simulator")
++        self.Append(CPPDEFINES=["BCM_DEM_MONITOR_COMPLETION"])
++        self.Append(CPPDEFINES=[
++            "BCM_DISABLE_LEGACY_DEM_KEYS"
++        ])
++
++        # BCM_MEMORY_STACK
++        self.LIBS += ["Fee", "Fls"]
++
++        self.Append(CPPDEFINES=[
++            "USE_FEE",
++            "USE_FLS",
++            "FEE_USE_BLANK_CHECK",
++            "FLS_ERASED_VALUE=0xFF",
++            "FLS_DIRECT_ACCESS"
++        ])
++
++
++        self.source += Glob(
++            os.path.join(bcmDir, "*.c")
++        )
++
++        # Shared BCM application
++
++        projectDir = os.path.abspath(
++            os.path.join(CWD, "..", "..", "..", "..")
++        )
++
++        generatedDir = os.path.join(
++            projectDir,
++            "autosar",
++            "configuration",
++            "GEN"
++        )
++
++        self.Append(CPPPATH=[
++            os.path.join(projectDir, "include"),
++            generatedDir
++        ])
++
++        self.source += [File(os.path.join(bcmDir, "bcm_adapter.cpp"))]
++
++        bcmSources = [
++            "src/application/bcm_manager.cpp",
++            "src/application/wiper_control.cpp",
++            "src/application/lighting_control.cpp",
++            "src/application/door_control.cpp",
++            "src/diagnostics/fault_manager.cpp",
++            "autosar/swc/WiperControl.cpp",
++            "autosar/swc/LightingControl.cpp",
++            "autosar/swc/DoorControl.cpp",
++            "autosar/configuration/GEN/Bcm_RteRuntime.cpp"
++        ]
++
++        for relativePath in bcmSources:
++
++            sourcePath = os.path.join(
++                projectDir,
++                relativePath
++            )
++
++            if not os.path.isfile(sourcePath):
++                raise RuntimeError(
++                    "Missing BCM source: " + sourcePath
++                )
++
++            self.source += [File(sourcePath)]
++
++            print("BCM source:", relativePath)
+diff --git a/app/platform/simulator/src/Key.cpp b/app/platform/simulator/src/Key.cpp
+index 038931d..70e8400 100644
+--- a/app/platform/simulator/src/Key.cpp
++++ b/app/platform/simulator/src/Key.cpp
+@@ -41,11 +41,11 @@ static bool lStoped = false;
+ static boolean s_bIsIgOn = TRUE;
+ /* ================================ [ LOCALS    ] ============================================== */
+ static void handle_key(int ch) {
+-#ifdef USE_DEM
++#if defined(USE_DEM) && !defined(BCM_DISABLE_LEGACY_DEM_KEYS)
+   Dem_EventIdType EventId;
+   static const char testPass[] = "pqwertyuio";
+ #endif
+-#ifdef USE_DEM
++#if defined(USE_DEM) && !defined(BCM_DISABLE_LEGACY_DEM_KEYS)
+   if ((ch >= '0') && (ch <= '9')) {
+     EventId = ch - '0';
+     Dem_SetEventStatus(EventId, DEM_EVENT_STATUS_PREFAILED);
+@@ -177,7 +177,7 @@ static int cmdKeyFunc(int argc, const char *argv[]) {
+ }
+ SHELL_REGISTER(key,
+                "legacy key to do some sanity test\n"
+-#ifdef USE_DEM
++#if defined(USE_DEM) && !defined(BCM_DISABLE_LEGACY_DEM_KEYS)
+                "  key 0|1|2|3|4|5|6|7|8|9: report DTC prefail\n"
+                "  key p|q|w|e|r|t|y|u|i|o: report DTC prepass\n"
+                "  key s: start operation ignition\n"
+diff --git a/infras/diagnostic/Dem/Dem.c b/infras/diagnostic/Dem/Dem.c
+index b427984..4d0cee3 100644
+--- a/infras/diagnostic/Dem/Dem.c
++++ b/infras/diagnostic/Dem/Dem.c
+@@ -1436,7 +1436,16 @@ Std_ReturnType Dem_SetEventStatus(Dem_EventIdType eventId, Dem_EventStatusType e
+   }
+ 
+   if (E_OK == r) {
++    #ifdef BCM_DEM_MONITOR_COMPLETION
++    if ((oldStatus != EventContext->Status) ||
++        ((DEM_EVENT_STATUS_PASSED == eventStatus) &&
++         (DEM_EVENT_STATUS_PASSED == EventContext->Status) &&
++         ((DEM_CONFIG->EventStatusRecords[eventId]->Status &
++           (DEM_UDS_STATUS_TNCTOC |
++            DEM_UDS_STATUS_TNCSLC)) != 0u))) {
++#else
+     if (oldStatus != EventContext->Status) {
++#endif
+       if (DEM_EVENT_STATUS_FAILED == EventContext->Status) {
+         Dem_EventUpdateOnFailed(eventId);
+       } else {
+diff --git a/tools/generator/asar.py b/tools/generator/asar.py
+index 2e87792..20f4e3a 100644
+--- a/tools/generator/asar.py
++++ b/tools/generator/asar.py
+@@ -201,7 +201,7 @@ def AnalyzeSwc(workspace, component):
+                             port_prototype_ref = ar_variable_iref.port_prototype_ref
+                             target_data_prototype_ref = ar_variable_iref.target_data_prototype_ref
+                             logger.debug(
+-                                f"  Read {data_read.name} from {port_prototype_ref} -> {target_data_prototype_ref}"
++                                f"  Write {data_write.name} from {port_prototype_ref} -> {target_data_prototype_ref}"
+                             )
+                             if target_data_prototype_ref is not None:
+                                 results["IB-DATA-WRITE"][target_data_prototype_ref.value] = RTE.name
+@@ -210,6 +210,78 @@ def AnalyzeSwc(workspace, component):
+     return results
+ 
+ 
++
++# BCM MULTI-ELEMENT SUPPORT
++def GetPortDataElements(workspace, port):
++    interface = workspace.find(port.port_interface_ref)
++
++    if interface is None:
++        raise Exception(
++            f"Interface not found for {port.name}"
++        )
++
++    if isinstance(interface, ar_element.ModeSwitchInterface):
++        return []
++
++    elements = []
++
++    if len(interface.data_elements) == 1:
++        return list(interface.data_elements)
++
++    for spec in port.com_spec:
++        ref = getattr(spec, "data_element_ref", None)
++
++        if ref is None:
++            continue
++
++        name = ref.value.split("/")[-1]
++
++        for element in interface.data_elements:
++            if element.name == name:
++                if element not in elements:
++                    elements.append(element)
++                break
++        else:
++            raise Exception(
++                f"Unresolved data element {name}"
++            )
++
++    if not elements:
++        raise Exception(
++            f"No configured data elements for {port.name}"
++        )
++
++    return elements
++
++
++def RegisterBcmDataType(
++    workspace, dataElem, ImplementationDataTypes
++):
++    dtype = workspace.find(dataElem.type_ref)
++
++    if not isinstance(
++        dtype, ar_element.ImplementationDataType
++    ):
++        raise Exception(
++            f"Unsupported data type for {dataElem.name}"
++        )
++
++    if dtype not in ImplementationDataTypes:
++        ImplementationDataTypes.append(dtype)
++
++    if dtype.category == "ARRAY":
++        info = GetArrayInfo(workspace, dtype)
++        elementType = info["Type"]
++
++        if isinstance(
++            elementType, ar_element.ImplementationDataType
++        ):
++            if elementType not in ImplementationDataTypes:
++                ImplementationDataTypes.append(elementType)
++
++    return dtype
++
++
+ def GenRteSwc(workspace, component, dir, ImplementationDataTypes):
+     results = AnalyzeSwc(workspace, component)
+     H = open(f"{dir}/Rte_{component.name}.h", "w")
+@@ -243,9 +315,8 @@ def GenRteSwc(workspace, component, dir, ImplementationDataTypes):
+     H.write("\n/* Rte_Read_<PortName>_<DataElementName>(<DataType>* value); */\n")
+     for port in component.ports:
+         if isinstance(port, ar_element.RequirePortPrototype):
+-            dataElem = GetPortDataElement_T(workspace, port, ImplementationDataTypes)
+-            if dataElem != None:
+-                dataElemType = workspace.find(dataElem.type_ref)
++            for dataElem in GetPortDataElements(workspace, port):
++                dataElemType = RegisterBcmDataType(workspace, dataElem, ImplementationDataTypes)
+                 if dataElem.ref().value in results["IB-DATA-READ"]:
+                     rte = results["IB-DATA-READ"][dataElem.ref().value]
+                     dtype = dataElemType.name
+@@ -257,9 +328,8 @@ def GenRteSwc(workspace, component, dir, ImplementationDataTypes):
+     H.write("\n/* Rte_Write_<PortName>_<DataElementName>(<DataType> value); */\n")
+     for port in component.ports:
+         if isinstance(port, ar_element.ProvidePortPrototype):
+-            dataElem = GetPortDataElement_T(workspace, port, ImplementationDataTypes)
+-            if dataElem != None:
+-                dataElemType = workspace.find(dataElem.type_ref)
++            for dataElem in GetPortDataElements(workspace, port):
++                dataElemType = RegisterBcmDataType(workspace, dataElem, ImplementationDataTypes)
+                 if dataElem.ref().value in results["IB-DATA-WRITE"]:
+                     rte = results["IB-DATA-WRITE"][dataElem.ref().value]
+                     H.write(f"void Rte_IWrite_{rte}_{port.name}_{dataElem.name}({dataElemType.name} data);\n")
+diff --git a/tools/libraries/Can/SConscript b/tools/libraries/Can/SConscript
+index 3056b18..6b7439c 100644
+--- a/tools/libraries/Can/SConscript
++++ b/tools/libraries/Can/SConscript
+@@ -1,8 +1,10 @@
++
+ from building import *
++import os
+ 
+ CWD = GetCurrentDir()
+-objs = Glob("src/*.cpp")
+ 
++objs = Glob("src/*.cpp")
+ objsVXL = Glob("src/vxlapi/*.cpp")
+ 
+ Import("BUILD_DIR")
+@@ -10,21 +12,27 @@ Import("BUILD_DIR")
+ 
+ @register_library
+ class LibraryCanL(Library):
++
+     def config_peakcan(self):
+-        peakcan = Package("https://www.peak-system.com/fileadmin/media/files/pcan-basic.zip")
++        peakcan = Package(
++            "https://www.peak-system.com/fileadmin/media/files/pcan-basic.zip"
++        )
++
+         self.CPPPATH += ["%s/Include" % (peakcan)]
++
+         if IsBuildForWin32():
+             v0, v1 = "Win32", "mingw32"
+         else:
+             v0, v1 = "x64", "mingw64"
+-        # if not IsBuildForMSVC():
+-        #     shutil.copy('%s/%s/VC_LIB/PCANBasic.lib' % (peakcan, v0), '%s/libPCANBasic.a' % (BUILD_DIR))
+-        # else:
+-        #     shutil.copy('%s/%s/VC_LIB/PCANBasic.lib' % (peakcan, v0), BUILD_DIR)
++
+         dll = "%s/%s/bin/PCANBasic.dll" % (GetMsys2Root(), v1)
++
+         if not os.path.isfile(dll):
+-            shutil.copy("%s/%s/PCANBasic.dll" % (peakcan, v0), dll)
+-        # self.LIBS += ['PCANBasic']
++            shutil.copy(
++                "%s/%s/PCANBasic.dll" % (peakcan, v0),
++                dll
++            )
++
+         self.CPPDEFINES += ["USE_PEAK_DLL"]
+         self.LIBPATH += [BUILD_DIR]
+ 
+@@ -34,18 +42,31 @@ class LibraryCanL(Library):
+         self.source += objsVXL
+ 
+     def config_zlg(self):
+-        pkg = Package("https://gitee.com/autoas/mirror/raw/master/CAN_lib.rar")
++        pkg = Package(
++            "https://gitee.com/autoas/mirror/raw/master/CAN_lib.rar"
++        )
++
+         if IsBuildForWin32():
+-            ControlCAN = Glob("%s/ControlCAN*/ControlCANx86" % (pkg))[0].rstr()
++            ControlCAN = Glob(
++                "%s/ControlCAN*/ControlCANx86" % (pkg)
++            )[0].rstr()
+         else:
+-            ControlCAN = Glob("%s/ControlCAN*/ControlCANx64" % (pkg))[0].rstr()
++            ControlCAN = Glob(
++                "%s/ControlCAN*/ControlCANx64" % (pkg)
++            )[0].rstr()
++
+         self.CPPPATH += [ControlCAN]
+-        if not IsBuildForWin32():  # mingw32 has no dlfcn
++
++        if not IsBuildForWin32():
+             self.CPPDEFINES += ["USE_ZLG_DLL"]
+         else:
+             self.LIBS += ["ControlCAN"]
+             self.LIBPATH += [BUILD_DIR]
+-            shutil.copy("%s/ControlCAN.lib" % (ControlCAN), "%s/libControlCAN.a" % (BUILD_DIR))
++
++            shutil.copy(
++                "%s/ControlCAN.lib" % (ControlCAN),
++                "%s/libControlCAN.a" % (BUILD_DIR)
++            )
+ 
+     def config(self):
+         self.include = "%s/include" % (CWD)
+@@ -54,32 +75,72 @@ class LibraryCanL(Library):
+         self.LIBPATH = []
+         self.LIBS = ["TcpIp", "StdTimer", "Utils"]
+         self.CPPFLAGS = []
+-        self.source = objs
++        self.source = list(objs)
++
+         if IsBuildForWindows():
+             self.LIBS += ["wsock32", "Ole32"]
+-            self.config_peakcan()
+-            self.config_vxl()
+-            self.config_zlg()
++
++            # Physical CAN hardware is optional.
++            # Default: virtual CAN simulation.
++            if os.getenv("AS_ENABLE_PHYSICAL_CAN", "0") == "1":
++
++                self.config_peakcan()
++                self.config_vxl()
++                self.config_zlg()
++
++            else:
++
++                self.CPPDEFINES += ["AS_VIRTUAL_CAN_ONLY"]
++
++                virtual_sources = {
++                    "canlib.cpp",
++                    "simulator_can.cpp",
++                    "simulator_can_v2.cpp",
++                    "qemu_serial_vcan.cpp",
++                }
++
++                # Filter the original discovered source files.
++                self.source = [
++                    obj for obj in objs
++                    if os.path.basename(str(obj)) in virtual_sources
++                ]
++
++                print("Virtual CAN sources:")
++
++                for source in self.source:
++                    print("  ", str(source))
++
++                if len(self.source) != 4:
++                    raise RuntimeError(
++                        "Virtual CAN source selection failed"
++                    )
++
++                print("Virtual CAN source selection successful")
++
+         else:
+             self.LIBS += ["uuid"]
+ 
+ 
++# CAN Simulator
+ objsCanSim = Glob("utils/can_simulator.c")
+ 
+ 
+ @register_application
+ class ApplicationCanSimulator(Application):
++
+     def config(self):
+         self.CPPPATH = ["$INFRAS"]
+-        self.LIBS = ["AsOne"]
++        self.LIBS = ["TcpIp", "StdTimer"]
+         self.source = objsCanSim
+ 
+ 
++# CAN Dump
+ objsCanDump = Glob("utils/can_dump.cpp")
+ 
+ 
+ @register_application
+ class ApplicationCanDump(Application):
++
+     def config(self):
+         self.LIBS = ["AsOne"]
+         self.CPPPATH = ["$INFRAS"]
+@@ -87,11 +148,13 @@ class ApplicationCanDump(Application):
+         self.Install("../one")
+ 
+ 
++# CAN Send
+ objsCanSend = Glob("utils/can_send.c")
+ 
+ 
+ @register_application
+ class ApplicationCanSend(Application):
++
+     def config(self):
+         self.LIBS = ["AsOne"]
+         self.CPPPATH = ["$INFRAS"]
+@@ -99,11 +162,13 @@ class ApplicationCanSend(Application):
+         self.Install("../one")
+ 
+ 
++# CAN Bridge
+ objsCanBr = Glob("utils/can_bridge.cpp")
+ 
+ 
+ @register_application
+ class ApplicationCanBridge(Application):
++
+     def config(self):
+         self.LIBS = ["AsOne"]
+         self.CPPPATH = ["$INFRAS"]
+@@ -111,11 +176,13 @@ class ApplicationCanBridge(Application):
+         self.Install("../one")
+ 
+ 
++# CAN Standard Input/Output
+ objsCanIO = Glob("utils/can_stdio.cpp")
+ 
+ 
+ @register_application
+ class ApplicationCanStdio(Application):
++
+     def config(self):
+         self.LIBS = ["AsOne"]
+         self.CPPPATH = ["$INFRAS"]
+diff --git a/tools/libraries/Can/src/canlib.cpp b/tools/libraries/Can/src/canlib.cpp
+index c059451..bd5b057 100644
+--- a/tools/libraries/Can/src/canlib.cpp
++++ b/tools/libraries/Can/src/canlib.cpp
+@@ -76,7 +76,7 @@ struct CanL_BusListType {
+ extern "C" const CanL_DeviceOpsType CanL_SimulatorOps;
+ extern "C" const CanL_DeviceOpsType CanL_SimulatorV2Ops;
+ extern "C" const CanL_DeviceOpsType CanL_QemuOps;
+-#if defined(_WIN32) && !defined(ANDROID)
++#if defined(_WIN32) && !defined(ANDROID) && !defined(AS_VIRTUAL_CAN_ONLY)
+ extern "C" const CanL_DeviceOpsType CanL_PeakOps;
+ extern "C" const CanL_DeviceOpsType CanL_PeakFdOps;
+ extern "C" const CanL_DeviceOpsType CanL_VxlOps;
+@@ -94,7 +94,7 @@ static const CanL_DeviceOpsType *canOps[] = {
+   &CanL_SimulatorOps,
+   &CanL_SimulatorV2Ops,
+   &CanL_QemuOps,
+-#if defined(_WIN32) && !defined(ANDROID)
++#if defined(_WIN32) && !defined(ANDROID) && !defined(AS_VIRTUAL_CAN_ONLY)
+   &CanL_PeakOps,
+   &CanL_PeakFdOps,
+   &CanL_VxlOps,

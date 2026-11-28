@@ -1,0 +1,17 @@
+{
+    "Class": "Com",
+    "Networks": [
+        {
+            "Name": "CAN0",
+            "Network": "CAN",
+            "Device": "simulator_v2",
+            "Port": 0,
+            "Baudrate": 500000,
+            "Me": "BCM",
+            "UseDbc": true,
+            "Dbc": "BCM.dbc",
+            "EnableMessageTxCallout": false,
+            "EnableMessageRxCallout": true
+        }
+    ]
+}

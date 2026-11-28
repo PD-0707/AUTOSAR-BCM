@@ -988,4 +988,20 @@ void loop()
     }
 
     delay(2000);
+    Serial.println("\n===== RAW GPIO DEBUG =====");
+
+Serial.printf(
+    "Door GPIO25  : %d\n",
+    digitalRead(25)
+);
+
+Serial.printf(
+    "Wiper GPIO26 : %d\n",
+    digitalRead(26)
+);
+
+Serial.printf(
+    "Dark GPIO33  : %d\n",
+    digitalRead(33)
+);
 }

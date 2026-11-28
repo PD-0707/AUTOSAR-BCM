@@ -1,0 +1,11 @@
+{
+  "Class": "Trace",
+  "Area": "OS",
+  "Size": 1024,
+  "Durations": [
+    "TaskIdle",
+    "BcmFastTask",
+    "BcmSlowTask"
+  ],
+  "Events": []
+}

@@ -23,3 +23,17 @@ __pycache__/
 .env
 # Generated AUTOSAR configuration
 autosar/configuration/GEN/
+
+# Project build and temporary artifacts
+*.o
+*.obj
+*.elf
+*.exe
+*_backup
+autosar/configuration/bsw/GEN/
+autosar/configuration/diagnostics/GEN/
+autosar/configuration/diagnostics/pre_channel_fix/
+reports/ecu_runtime.log
+reports/ecu_errors.log
+hil/persistence_snapshot.hex
+bcm_diagnostic_build.log

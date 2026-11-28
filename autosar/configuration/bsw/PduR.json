@@ -1,0 +1,31 @@
+{
+    "Class": "PduR",
+    "Routines": [
+        {
+            "Name": "P2P_RX",
+            "From": "CanTp",
+            "To": "Dcm"
+        },
+        {
+            "Name": "P2P_TX",
+            "From": "Dcm",
+            "To": "CanTp"
+        }
+    ],
+    "Networks": [
+        {
+            "Name": "CAN0",
+            "Network": "CAN",
+            "Me": "BCM",
+            "Dbc": "BCM.dbc",
+            "UseDbc": true
+        }
+    ],
+    "Memory": [
+        {
+            "Name": "middle",
+            "Size": 64,
+            "Number": 2
+        }
+    ]
+}

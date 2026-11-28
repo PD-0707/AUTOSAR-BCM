@@ -1,0 +1,31 @@
+{
+    "Class": "CanIf",
+    "RxPacketPoolSize": 8,
+    "RxPacketDataSize": 64,
+    "TxPacketPoolSize": 8,
+    "TxPacketDataSize": 64,
+    "Networks": [
+        {
+            "Name": "CAN0",
+            "Me": "BCM",
+            "Dbc": "BCM.dbc",
+            "RxPdus": [
+                {
+                    "Name": "P2P_RX",
+                    "Id": "0x731",
+                    "Hoh": 0,
+                    "Up": "CanTp"
+                }
+            ],
+            "TxPdus": [
+                {
+                    "Name": "P2P_TX",
+                    "Id": "0x732",
+                    "Hoh": 0,
+                    "Up": "CanTp"
+                }
+            ],
+            "UseDbc": true
+        }
+    ]
+}

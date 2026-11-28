@@ -1,0 +1,483 @@
+{
+    "timestamp": "2026-11-29T01:04:12.796776",
+    "passed": 95,
+    "failed": 0,
+    "total": 95,
+    "results": [
+        {
+            "test": "Healthy application mask",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "Heavy rain wiper HIGH",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "All healthy monitors completed",
+            "passed": true,
+            "detail": "{}"
+        },
+        {
+            "test": "No failed DTC after clear",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "Rain range application bit 0",
+            "passed": true,
+            "detail": "mask=0x00000001"
+        },
+        {
+            "test": "Rain range DEM DTC 0",
+            "passed": true,
+            "detail": "DTC=0x900100"
+        },
+        {
+            "test": "Rain range actuator fallback",
+            "passed": true,
+            "detail": "actual=0, expected=0"
+        },
+        {
+            "test": "Rain range recovery bit 0",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "Rain range DEM recovery 0",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "Rain and ambient timeout application bit 1",
+            "passed": true,
+            "detail": "mask=0x00000022"
+        },
+        {
+            "test": "Rain and ambient timeout DEM DTC 1",
+            "passed": true,
+            "detail": "DTC=0x900101"
+        },
+        {
+            "test": "Rain and ambient timeout application bit 5",
+            "passed": true,
+            "detail": "mask=0x00000022"
+        },
+        {
+            "test": "Rain and ambient timeout DEM DTC 5",
+            "passed": true,
+            "detail": "DTC=0x900105"
+        },
+        {
+            "test": "Rain and ambient timeout actuator fallback",
+            "passed": true,
+            "detail": "actual=0, expected=0"
+        },
+        {
+            "test": "Rain and ambient timeout recovery bit 1",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "Rain and ambient timeout DEM recovery 1",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "Rain and ambient timeout recovery bit 5",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "Rain and ambient timeout DEM recovery 5",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "Wiper motor fault application bit 2",
+            "passed": true,
+            "detail": "mask=0x00000004"
+        },
+        {
+            "test": "Wiper motor fault DEM DTC 2",
+            "passed": true,
+            "detail": "DTC=0x900102"
+        },
+        {
+            "test": "Wiper motor fault actuator fallback",
+            "passed": true,
+            "detail": "actual=0, expected=0"
+        },
+        {
+            "test": "Wiper motor fault recovery bit 2",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "Wiper motor fault DEM recovery 2",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "Invalid wiper mode application bit 3",
+            "passed": true,
+            "detail": "mask=0x00000008"
+        },
+        {
+            "test": "Invalid wiper mode DEM DTC 3",
+            "passed": true,
+            "detail": "DTC=0x900103"
+        },
+        {
+            "test": "Invalid wiper mode actuator fallback",
+            "passed": true,
+            "detail": "actual=0, expected=0"
+        },
+        {
+            "test": "Invalid wiper mode recovery bit 3",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "Invalid wiper mode DEM recovery 3",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "Ambient range application bit 4",
+            "passed": true,
+            "detail": "mask=0x00000010"
+        },
+        {
+            "test": "Ambient range DEM DTC 4",
+            "passed": true,
+            "detail": "DTC=0x900104"
+        },
+        {
+            "test": "Ambient range actuator fallback",
+            "passed": true,
+            "detail": "actual=1, expected=1"
+        },
+        {
+            "test": "Ambient range recovery bit 4",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "Ambient range DEM recovery 4",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "Invalid lighting mode application bit 6",
+            "passed": true,
+            "detail": "mask=0x00000040"
+        },
+        {
+            "test": "Invalid lighting mode DEM DTC 6",
+            "passed": true,
+            "detail": "DTC=0x900106"
+        },
+        {
+            "test": "Invalid lighting mode actuator fallback",
+            "passed": true,
+            "detail": "actual=1, expected=1"
+        },
+        {
+            "test": "Invalid lighting mode recovery bit 6",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "Invalid lighting mode DEM recovery 6",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "Door FL range application bit 7",
+            "passed": true,
+            "detail": "mask=0x00000080"
+        },
+        {
+            "test": "Door FL range DEM DTC 7",
+            "passed": true,
+            "detail": "DTC=0x900107"
+        },
+        {
+            "test": "Door FL range actuator fallback",
+            "passed": true,
+            "detail": "actual=1, expected=1"
+        },
+        {
+            "test": "Door FL range recovery bit 7",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "Door FL range DEM recovery 7",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "Door FR range application bit 8",
+            "passed": true,
+            "detail": "mask=0x00000100"
+        },
+        {
+            "test": "Door FR range DEM DTC 8",
+            "passed": true,
+            "detail": "DTC=0x900108"
+        },
+        {
+            "test": "Door FR range actuator fallback",
+            "passed": true,
+            "detail": "actual=1, expected=1"
+        },
+        {
+            "test": "Door FR range recovery bit 8",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "Door FR range DEM recovery 8",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "Door RL range application bit 9",
+            "passed": true,
+            "detail": "mask=0x00000200"
+        },
+        {
+            "test": "Door RL range DEM DTC 9",
+            "passed": true,
+            "detail": "DTC=0x900109"
+        },
+        {
+            "test": "Door RL range actuator fallback",
+            "passed": true,
+            "detail": "actual=1, expected=1"
+        },
+        {
+            "test": "Door RL range recovery bit 9",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "Door RL range DEM recovery 9",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "Door RR range application bit 10",
+            "passed": true,
+            "detail": "mask=0x00000400"
+        },
+        {
+            "test": "Door RR range DEM DTC 10",
+            "passed": true,
+            "detail": "DTC=0x90010A"
+        },
+        {
+            "test": "Door RR range actuator fallback",
+            "passed": true,
+            "detail": "actual=1, expected=1"
+        },
+        {
+            "test": "Door RR range recovery bit 10",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "Door RR range DEM recovery 10",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "Door communication timeout application bit 11",
+            "passed": true,
+            "detail": "mask=0x00007800"
+        },
+        {
+            "test": "Door communication timeout DEM DTC 11",
+            "passed": true,
+            "detail": "DTC=0x90010B"
+        },
+        {
+            "test": "Door communication timeout application bit 12",
+            "passed": true,
+            "detail": "mask=0x00007800"
+        },
+        {
+            "test": "Door communication timeout DEM DTC 12",
+            "passed": true,
+            "detail": "DTC=0x90010C"
+        },
+        {
+            "test": "Door communication timeout application bit 13",
+            "passed": true,
+            "detail": "mask=0x00007800"
+        },
+        {
+            "test": "Door communication timeout DEM DTC 13",
+            "passed": true,
+            "detail": "DTC=0x90010D"
+        },
+        {
+            "test": "Door communication timeout application bit 14",
+            "passed": true,
+            "detail": "mask=0x00007800"
+        },
+        {
+            "test": "Door communication timeout DEM DTC 14",
+            "passed": true,
+            "detail": "DTC=0x90010E"
+        },
+        {
+            "test": "Door communication timeout actuator fallback",
+            "passed": true,
+            "detail": "actual=1, expected=1"
+        },
+        {
+            "test": "Door communication timeout recovery bit 11",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "Door communication timeout DEM recovery 11",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "Door communication timeout recovery bit 12",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "Door communication timeout DEM recovery 12",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "Door communication timeout recovery bit 13",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "Door communication timeout DEM recovery 13",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "Door communication timeout recovery bit 14",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "Door communication timeout DEM recovery 14",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "Driver communication timeout application bit 3",
+            "passed": true,
+            "detail": "mask=0x00000048"
+        },
+        {
+            "test": "Driver communication timeout DEM DTC 3",
+            "passed": true,
+            "detail": "DTC=0x900103"
+        },
+        {
+            "test": "Driver communication timeout application bit 6",
+            "passed": true,
+            "detail": "mask=0x00000048"
+        },
+        {
+            "test": "Driver communication timeout DEM DTC 6",
+            "passed": true,
+            "detail": "DTC=0x900106"
+        },
+        {
+            "test": "Driver communication timeout actuator fallback",
+            "passed": true,
+            "detail": "actual=0, expected=0"
+        },
+        {
+            "test": "Driver communication timeout recovery bit 3",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "Driver communication timeout DEM recovery 3",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "Driver communication timeout recovery bit 6",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "Driver communication timeout DEM recovery 6",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "Darkness activates headlights",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "Brightness deactivates headlights",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "Moving vehicle door warning",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "Door warning clears",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "Unknown service",
+            "passed": true,
+            "detail": "7F 99 11"
+        },
+        {
+            "test": "Unknown DID",
+            "passed": true,
+            "detail": "7F 22 31"
+        },
+        {
+            "test": "Malformed ReadDID",
+            "passed": true,
+            "detail": "7F 22 13"
+        },
+        {
+            "test": "Clear denied in default session",
+            "passed": true,
+            "detail": "7F 14 7F"
+        },
+        {
+            "test": "All failure statuses cleared",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "test": "Rain freeze-frame records removed",
+            "passed": true,
+            "detail": "59 04 90 01 00 00"
+        },
+        {
+            "test": "Final healthy application",
+            "passed": true,
+            "detail": ""
+        }
+    ]
+}

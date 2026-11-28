@@ -1,0 +1,127 @@
+{
+    "Class": "Dcm",
+    "Timings": {
+        "S3Server": 5000,
+        "P2ServerMax": 50,
+        "P2StarServerMax": 5000
+    },
+    "Security": {
+        "NumAtt": 3,
+        "DelayTime": 3000
+    },
+    "Buffer": {
+        "Rx": 576,
+        "Tx": 576
+    },
+    "Channels": [
+        {
+            "Name": "P2P"
+        },
+        {
+            "Name": "P2A"
+        }
+    ],
+    "Sessions": [
+        {
+            "Name": "Default",
+            "Id": "0x01"
+        },
+        {
+            "Name": "Extended",
+            "Id": "0x03"
+        }
+    ],
+    "Securities": [],
+    "Services": [
+        {
+            "Name": "Session Control",
+            "Id": "0x10",
+            "Access": [
+                "physical"
+            ],
+            "Sessions": [
+                "Default",
+                "Extended"
+            ],
+            "Securities": [],
+            "API": "App_GetSessionChangePermission"
+        },
+        {
+            "Name": "Clear DTC",
+            "Id": "0x14",
+            "Access": [
+                "physical"
+            ],
+            "Sessions": [
+                "Extended"
+            ],
+            "Securities": []
+        },
+        {
+            "Name": "Read DTC",
+            "Id": "0x19",
+            "Access": [
+                "physical"
+            ],
+            "Sessions": [
+                "Default",
+                "Extended"
+            ],
+            "Securities": []
+        },
+        {
+            "Name": "Read DID",
+            "Id": "0x22",
+            "DIDs": [
+                {
+                    "Name": "BcmSoftwareId",
+                    "Id": "0xF200",
+                    "Size": 8,
+                    "API": "Bcm_ReadSoftwareId"
+                },
+                {
+                    "Name": "BcmActuatorStatus",
+                    "Id": "0xF201",
+                    "Size": 4,
+                    "API": "Bcm_ReadActuatorStatus"
+                },
+                {
+                    "Name": "BcmActiveFaults",
+                    "Id": "0xF202",
+                    "Size": 4,
+                    "API": "Bcm_ReadActiveFaults"
+                },
+                {
+                    "Name": "BcmHistoricalFaults",
+                    "Id": "0xF203",
+                    "Size": 4,
+                    "API": "Bcm_ReadHistoricalFaults"
+                }
+            ],
+            "Access": [
+                "physical"
+            ],
+            "Sessions": [
+                "Default",
+                "Extended"
+            ],
+            "Securities": []
+        },
+        {
+            "Name": "Tester Present",
+            "Id": "0x3E",
+            "Access": [
+                "physical"
+            ],
+            "Sessions": [
+                "Default",
+                "Extended"
+            ],
+            "Securities": []
+        }
+    ],
+    "Memories": [],
+    "MemoryFormat": [
+        68
+    ]
+}

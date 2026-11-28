@@ -1,0 +1,227 @@
+{
+    "Class": "Dem",
+    "Memories": [
+        {
+            "Name": "Primary",
+            "Origin": "0x0001"
+        }
+    ],
+    "General": {
+        "AgingCycleCounterThreshold": 5,
+        "ConfirmationThreshold": 2,
+        "OccurrenceCounterProcessing": "TF",
+        "FreezeFrameRecordTrigger": "TEST_FAILED",
+        "ExtendedDataRecordTrigger": "TEST_FAILED",
+        "DebounceCounterDecrementStepSize": 2,
+        "DebounceCounterFailedThreshold": 10,
+        "DebounceCounterIncrementStepSize": 1,
+        "DebounceCounterJumpDown": false,
+        "DebounceCounterJumpDownValue": 0,
+        "DebounceCounterJumpUp": true,
+        "DebounceCounterJumpUpValue": 0,
+        "DebounceCounterPassedThreshold": -10
+    },
+    "DTCs": [
+        {
+            "Name": "WiperRainRange",
+            "Number": "0x900100",
+            "Destination": [
+                "Primary"
+            ],
+            "Priority": 1,
+            "OperationCycleRef": "POWER"
+        },
+        {
+            "Name": "WiperRainStale",
+            "Number": "0x900101",
+            "Destination": [
+                "Primary"
+            ],
+            "Priority": 1,
+            "OperationCycleRef": "POWER"
+        },
+        {
+            "Name": "WiperMotorFault",
+            "Number": "0x900102",
+            "Destination": [
+                "Primary"
+            ],
+            "Priority": 0,
+            "OperationCycleRef": "POWER"
+        },
+        {
+            "Name": "WiperInvalidMode",
+            "Number": "0x900103",
+            "Destination": [
+                "Primary"
+            ],
+            "Priority": 1,
+            "OperationCycleRef": "POWER"
+        },
+        {
+            "Name": "LightingAmbientRange",
+            "Number": "0x900104",
+            "Destination": [
+                "Primary"
+            ],
+            "Priority": 1,
+            "OperationCycleRef": "POWER"
+        },
+        {
+            "Name": "LightingAmbientStale",
+            "Number": "0x900105",
+            "Destination": [
+                "Primary"
+            ],
+            "Priority": 1,
+            "OperationCycleRef": "POWER"
+        },
+        {
+            "Name": "LightingInvalidMode",
+            "Number": "0x900106",
+            "Destination": [
+                "Primary"
+            ],
+            "Priority": 1,
+            "OperationCycleRef": "POWER"
+        },
+        {
+            "Name": "DoorFLRange",
+            "Number": "0x900107",
+            "Destination": [
+                "Primary"
+            ],
+            "Priority": 1,
+            "OperationCycleRef": "POWER"
+        },
+        {
+            "Name": "DoorFRRange",
+            "Number": "0x900108",
+            "Destination": [
+                "Primary"
+            ],
+            "Priority": 1,
+            "OperationCycleRef": "POWER"
+        },
+        {
+            "Name": "DoorRLRange",
+            "Number": "0x900109",
+            "Destination": [
+                "Primary"
+            ],
+            "Priority": 1,
+            "OperationCycleRef": "POWER"
+        },
+        {
+            "Name": "DoorRRRange",
+            "Number": "0x90010A",
+            "Destination": [
+                "Primary"
+            ],
+            "Priority": 1,
+            "OperationCycleRef": "POWER"
+        },
+        {
+            "Name": "DoorFLStale",
+            "Number": "0x90010B",
+            "Destination": [
+                "Primary"
+            ],
+            "Priority": 1,
+            "OperationCycleRef": "POWER"
+        },
+        {
+            "Name": "DoorFRStale",
+            "Number": "0x90010C",
+            "Destination": [
+                "Primary"
+            ],
+            "Priority": 1,
+            "OperationCycleRef": "POWER"
+        },
+        {
+            "Name": "DoorRLStale",
+            "Number": "0x90010D",
+            "Destination": [
+                "Primary"
+            ],
+            "Priority": 1,
+            "OperationCycleRef": "POWER"
+        },
+        {
+            "Name": "DoorRRStale",
+            "Number": "0x90010E",
+            "Destination": [
+                "Primary"
+            ],
+            "Priority": 1,
+            "OperationCycleRef": "POWER"
+        }
+    ],
+    "Environments": [
+        {
+            "Name": "RainIntensity",
+            "Id": "0x1001",
+            "Type": "uint16",
+            "Unit": "percent"
+        },
+        {
+            "Name": "AmbientLight",
+            "Id": "0x1002",
+            "Type": "uint16",
+            "Unit": "percent"
+        },
+        {
+            "Name": "DoorMasks",
+            "Id": "0x1003",
+            "Type": "uint16",
+            "Unit": "bitmask"
+        },
+        {
+            "Name": "BcmContext",
+            "Id": "0x1004",
+            "Type": "struct",
+            "Data": [
+                {
+                    "Name": "wiper",
+                    "Type": "uint8"
+                },
+                {
+                    "Name": "headlight",
+                    "Type": "uint8"
+                },
+                {
+                    "Name": "doorWarning",
+                    "Type": "uint8"
+                },
+                {
+                    "Name": "interiorLight",
+                    "Type": "uint8"
+                },
+                {
+                    "Name": "wiperMode",
+                    "Type": "uint8"
+                },
+                {
+                    "Name": "lightingMode",
+                    "Type": "uint8"
+                }
+            ],
+            "Unit": "raw"
+        }
+    ],
+    "ExtendedDatas": [
+        {
+            "Name": "FaultOccurrenceCounter",
+            "Type": "uint8"
+        },
+        {
+            "Name": "AgingCounter",
+            "Type": "uint8"
+        },
+        {
+            "Name": "AgedCounter",
+            "Type": "uint8"
+        }
+    ]
+}

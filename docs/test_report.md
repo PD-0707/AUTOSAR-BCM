@@ -1,150 +1,70 @@
-# AUTOSAR-BCM Verification Report
+# Verification report
 
-## Milestone 1: Wiper Functional Verification
+## Final virtual ECU validation
 
-Target: ESP32 DevKit V1
-Framework: Arduino / PlatformIO
-Test date: 27 November 2026
-Control cycle: Simulated 100 ms
+- Total assertions: 95
+- Passed: 95
+- Failed: 0
+- Process exit code: 0
 
-| Test Group | Passed | Failed |
+Evidence:
+- reports/bcm_validation.json
+- reports/validation.log
+- reports/final_build.log
+- reports/esp32_build.log
+
+## Diagnostic coverage
+
+All 15 configured application diagnostic conditions
+were injected and checked against corresponding
+DEM DTCs.
+
+Tests covered detection, fallback where applicable,
+recovery, healthy monitoring, communication timeouts,
+normal actuator behavior and negative UDS requests.
+
+## Persistence experiment
+
+DTC 0x900100 was injected using rain intensity 150.
+
+Observed status:
+- Active fault: 0x2F
+- Recovered fault: 0x2E
+- Cleared and completed healthy monitor: 0x00
+
+Two freeze-frame records captured the invalid rain
+reading and BCM operating context.
+
+DTC and freeze-frame contents survived a virtual
+ECU restart.
+
+UDS service 0x14 cleared the diagnostic records.
+
+## ESP32 timing experiments
+
+Previously observed baseline measurements:
+
+| Metric | Fast task | Slow task |
 |---|---:|---:|
-| Initialization | 2 | 0 |
-| Automatic control | 4 | 0 |
-| Motor fault and recovery | 6 | 0 |
-| Manual restart interlock | 3 | 0 |
-| Rain sensor failure | 4 | 0 |
-| Rain sensor recovery | 4 | 0 |
-| Total | 23 | 0 |
+| Nominal period | 10 ms | 100 ms |
+| Observed maximum jitter | 670 us | 179 us |
+| Observed maximum execution | 19 us | 25 us |
+| Deadline misses | 0 | 0 |
 
-Overall Result: PASS
+A separate 30 ms resource-holding experiment produced
+390 deadline misses across 3885 fast-task executions.
 
-Limitations:
-- Simulated sensor inputs and motor feedback.
-- Physical actuator control not verified.
-- Real-time scheduling not verified.
-- AUTOSAR RTE and BSW integration pending.
+This demonstrates the effect of shared-resource
+blocking on periodic task execution.
 
-## Milestone 2: Advanced Wiper Verification
+These measurements were collected in earlier firmware
+experiments, not during the final virtual ECU suite.
 
-Target: ESP32 DevKit V1
-Date: 27 November 2026
+## Limitations
 
-Total assertions: 94
-Passed: 94
-Failed: 0
-Pass rate: 100%
+The final ESP32 check was a successful compilation,
+not a complete rerun of physical hardware tests.
 
-Verified:
-- Threshold boundary conditions
-- Sensor freshness and timeout monitoring
-- Diagnostic reset robustness
-- Duplicate sample rejection
-- Recovery debouncing
-- Simultaneous fault handling
-- Startup restart interlock
-- Invalid operating mode handling
-- 32-bit timestamp rollover
-
-Overall Result: PASS
-
-Scope: On-target application testing with simulated
-inputs and simulated time.
-AUTOSAR runtime integration remains pending.
-
-## Milestone 3 — Lighting Controller Verification
-
-Target: ESP32 DevKit V1
-
-- Wiper regression: 94/94 assertions passed.
-- Lighting verification: 88/88 assertions passed.
-- Combined result: 182/182 assertions passed.
-
-Verified lighting functionality:
-- Initialization
-- Hysteresis boundaries
-- Asymmetric temporal filtering
-- Interrupted transitions
-- Sensor range and freshness diagnostics
-- Fault fallback and recovery
-- Mode arbitration
-- Timestamp rollover
-
-Scope:
-On-target functional verification using simulated
-sensor inputs and injected timestamps.
-Physical actuator operation, real-time scheduling,
-AUTOSAR runtime integration and HIL remain pending.
-## Milestone 4 — Door Controller Verification
-
-Target: ESP32 DevKit V1
-
-Results:
-- Wiper controller: 94/94 PASS
-- Lighting controller: 88/88 PASS
-- Door controller: 78/78 PASS
-- Combined: 260/260 PASS
-
-Verified door functionality:
-- Startup initialization
-- Independent four-door debouncing
-- Switch bounce rejection
-- Duplicate sample rejection
-- Excessive sample gap handling
-- Bitmask aggregation
-- Sensor range and freshness diagnostics
-- Door-ajar warning
-- Interior light retention
-- Reopening and timer cancellation
-- Battery-saving timeout and rearming
-- Timestamp rollover
-
-Scope:
-On-target functional verification using simulated
-inputs and deterministic timestamp injection.
-Physical hardware validation, scheduling,
-system integration and AUTOSAR runtime are pending.
-
-## Milestone 5 — Real-Time Scheduling Validation
-
-Platform: ESP32 DevKit V1
-Scheduler: FreeRTOS
-Fast task: 10 ms, priority 3
-Slow task: 100 ms, priority 2
-Synchronization: FreeRTOS mutex
-
-### Baseline
-- Fast task executions: 11,990
-- Slow task executions: 1,199
-- Fast maximum observed duration: 19 us
-- Slow maximum observed duration: 25 us
-- Recorded deadline misses: 0
-
-### Experiment A: Computational interference
-- Injected load: 15 ms outside mutex
-- Fast task executions: 30,156
-- Fast maximum observed duration: 15 us
-- Slow maximum observed duration: 15,026 us
-- Recorded deadline misses: 0
-
-### Experiment B: Shared-resource blocking
-- Injected load: 30 ms inside mutex
-- Fast task executions: 3,885
-- Fast maximum observed duration: 20,337 us
-- Fast deadline misses: 390
-- Deadline miss rate: 10.04%
-- Slow deadline misses: 0
-- Catch-up execution observed
-
-### Conclusion
-Priority-based preemption alone does not guarantee
-deadline compliance when tasks share resources.
-
-Long mutex holding durations can cause high-priority
-tasks to miss deadlines.
-
-### Limitations
-Simulated sensor inputs.
-Approximate release-time tracking.
-Observed timing, not formally established WCET.
-Timing faults not yet integrated into BCM diagnostics.
+The virtual ECU suite is not exhaustive, does not
+measure structural coverage and does not establish
+AUTOSAR or functional safety compliance.

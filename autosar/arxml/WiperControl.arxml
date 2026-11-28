@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version='1.0' encoding='UTF-8'?>
 <AUTOSAR xmlns="http://autosar.org/schema/r4.0">
     <AR-PACKAGES>
         <AR-PACKAGE>
@@ -82,214 +82,232 @@
                             </PROVIDED-COM-SPECS>
                             <PROVIDED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/PortInterfaces/WiperStatusIf</PROVIDED-INTERFACE-TREF>
                         </P-PORT-PROTOTYPE>
+                        <R-PORT-PROTOTYPE>
+                            <SHORT-NAME>SystemTime_R</SHORT-NAME>
+                            <REQUIRED-COM-SPECS>
+                                <NONQUEUED-RECEIVER-COM-SPEC>
+                                    <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/SystemTimeIf/CurrentTimeMs</DATA-ELEMENT-REF>
+                                </NONQUEUED-RECEIVER-COM-SPEC>
+                            </REQUIRED-COM-SPECS>
+                            <REQUIRED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/PortInterfaces/SystemTimeIf</REQUIRED-INTERFACE-TREF>
+                        </R-PORT-PROTOTYPE>
                     </PORTS>
+                    <INTERNAL-BEHAVIORS>
+                        <SWC-INTERNAL-BEHAVIOR>
+                            <SHORT-NAME>WiperControlBehavior</SHORT-NAME>
+                            <EVENTS>
+                                <INIT-EVENT>
+                                    <SHORT-NAME>WiperInitEvent</SHORT-NAME>
+                                    <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">/ComponentTypes/WiperControl/WiperControlBehavior/WiperControl_Init</START-ON-EVENT-REF>
+                                </INIT-EVENT>
+                                <TIMING-EVENT>
+                                    <SHORT-NAME>WiperTimingEvent</SHORT-NAME>
+                                    <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">/ComponentTypes/WiperControl/WiperControlBehavior/WiperControl_Run</START-ON-EVENT-REF>
+                                    <PERIOD>0.1</PERIOD>
+                                </TIMING-EVENT>
+                            </EVENTS>
+                            <RUNNABLES>
+                                <RUNNABLE-ENTITY>
+                                    <SHORT-NAME>WiperControl_Init</SHORT-NAME>
+                                    <CAN-BE-INVOKED-CONCURRENTLY>false</CAN-BE-INVOKED-CONCURRENTLY>
+                                    <DATA-SEND-POINTS>
+                                        <VARIABLE-ACCESS>
+                                            <SHORT-NAME>WriteMotorRequest</SHORT-NAME>
+                                            <ACCESSED-VARIABLE>
+                                                <AUTOSAR-VARIABLE-IREF>
+                                                    <PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ComponentTypes/WiperControl/WiperCommand_P</PORT-PROTOTYPE-REF>
+                                                    <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/WiperCommandIf/MotorRequest</TARGET-DATA-PROTOTYPE-REF>
+                                                </AUTOSAR-VARIABLE-IREF>
+                                            </ACCESSED-VARIABLE>
+                                        </VARIABLE-ACCESS>
+                                        <VARIABLE-ACCESS>
+                                            <SHORT-NAME>WriteHealthStatus</SHORT-NAME>
+                                            <ACCESSED-VARIABLE>
+                                                <AUTOSAR-VARIABLE-IREF>
+                                                    <PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ComponentTypes/WiperControl/WiperStatus_P</PORT-PROTOTYPE-REF>
+                                                    <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/WiperStatusIf/HealthStatus</TARGET-DATA-PROTOTYPE-REF>
+                                                </AUTOSAR-VARIABLE-IREF>
+                                            </ACCESSED-VARIABLE>
+                                        </VARIABLE-ACCESS>
+                                        <VARIABLE-ACCESS>
+                                            <SHORT-NAME>WriteRainRangeFault</SHORT-NAME>
+                                            <ACCESSED-VARIABLE>
+                                                <AUTOSAR-VARIABLE-IREF>
+                                                    <PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ComponentTypes/WiperControl/WiperStatus_P</PORT-PROTOTYPE-REF>
+                                                    <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/WiperStatusIf/RainRangeFault</TARGET-DATA-PROTOTYPE-REF>
+                                                </AUTOSAR-VARIABLE-IREF>
+                                            </ACCESSED-VARIABLE>
+                                        </VARIABLE-ACCESS>
+                                        <VARIABLE-ACCESS>
+                                            <SHORT-NAME>WriteRainStaleFault</SHORT-NAME>
+                                            <ACCESSED-VARIABLE>
+                                                <AUTOSAR-VARIABLE-IREF>
+                                                    <PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ComponentTypes/WiperControl/WiperStatus_P</PORT-PROTOTYPE-REF>
+                                                    <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/WiperStatusIf/RainStaleFault</TARGET-DATA-PROTOTYPE-REF>
+                                                </AUTOSAR-VARIABLE-IREF>
+                                            </ACCESSED-VARIABLE>
+                                        </VARIABLE-ACCESS>
+                                        <VARIABLE-ACCESS>
+                                            <SHORT-NAME>WriteMotorFaultLatched</SHORT-NAME>
+                                            <ACCESSED-VARIABLE>
+                                                <AUTOSAR-VARIABLE-IREF>
+                                                    <PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ComponentTypes/WiperControl/WiperStatus_P</PORT-PROTOTYPE-REF>
+                                                    <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/WiperStatusIf/MotorFaultLatched</TARGET-DATA-PROTOTYPE-REF>
+                                                </AUTOSAR-VARIABLE-IREF>
+                                            </ACCESSED-VARIABLE>
+                                        </VARIABLE-ACCESS>
+                                        <VARIABLE-ACCESS>
+                                            <SHORT-NAME>WriteInvalidModeFault</SHORT-NAME>
+                                            <ACCESSED-VARIABLE>
+                                                <AUTOSAR-VARIABLE-IREF>
+                                                    <PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ComponentTypes/WiperControl/WiperStatus_P</PORT-PROTOTYPE-REF>
+                                                    <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/WiperStatusIf/InvalidModeFault</TARGET-DATA-PROTOTYPE-REF>
+                                                </AUTOSAR-VARIABLE-IREF>
+                                            </ACCESSED-VARIABLE>
+                                        </VARIABLE-ACCESS>
+                                    </DATA-SEND-POINTS>
+                                    <SYMBOL>WiperControl_Init</SYMBOL>
+                                </RUNNABLE-ENTITY>
+                                <RUNNABLE-ENTITY>
+                                    <SHORT-NAME>WiperControl_Run</SHORT-NAME>
+                                    <CAN-BE-INVOKED-CONCURRENTLY>false</CAN-BE-INVOKED-CONCURRENTLY>
+                                    <DATA-RECEIVE-POINT-BY-ARGUMENTS>
+                                        <VARIABLE-ACCESS>
+                                            <SHORT-NAME>ReadRainIntensity</SHORT-NAME>
+                                            <ACCESSED-VARIABLE>
+                                                <AUTOSAR-VARIABLE-IREF>
+                                                    <PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/WiperControl/RainSensor_R</PORT-PROTOTYPE-REF>
+                                                    <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/RainSensorIf/RainIntensity</TARGET-DATA-PROTOTYPE-REF>
+                                                </AUTOSAR-VARIABLE-IREF>
+                                            </ACCESSED-VARIABLE>
+                                        </VARIABLE-ACCESS>
+                                        <VARIABLE-ACCESS>
+                                            <SHORT-NAME>ReadRainSampleTimeStamp</SHORT-NAME>
+                                            <ACCESSED-VARIABLE>
+                                                <AUTOSAR-VARIABLE-IREF>
+                                                    <PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/WiperControl/RainSensor_R</PORT-PROTOTYPE-REF>
+                                                    <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/RainSensorIf/RainSampleTimeStamp</TARGET-DATA-PROTOTYPE-REF>
+                                                </AUTOSAR-VARIABLE-IREF>
+                                            </ACCESSED-VARIABLE>
+                                        </VARIABLE-ACCESS>
+                                        <VARIABLE-ACCESS>
+                                            <SHORT-NAME>ReadRainSampleAvailable</SHORT-NAME>
+                                            <ACCESSED-VARIABLE>
+                                                <AUTOSAR-VARIABLE-IREF>
+                                                    <PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/WiperControl/RainSensor_R</PORT-PROTOTYPE-REF>
+                                                    <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/RainSensorIf/RainSampleAvailable</TARGET-DATA-PROTOTYPE-REF>
+                                                </AUTOSAR-VARIABLE-IREF>
+                                            </ACCESSED-VARIABLE>
+                                        </VARIABLE-ACCESS>
+                                        <VARIABLE-ACCESS>
+                                            <SHORT-NAME>ReadWiperMode</SHORT-NAME>
+                                            <ACCESSED-VARIABLE>
+                                                <AUTOSAR-VARIABLE-IREF>
+                                                    <PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/WiperControl/DriverInput_R</PORT-PROTOTYPE-REF>
+                                                    <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/DriverInputIf/WiperMode</TARGET-DATA-PROTOTYPE-REF>
+                                                </AUTOSAR-VARIABLE-IREF>
+                                            </ACCESSED-VARIABLE>
+                                        </VARIABLE-ACCESS>
+                                        <VARIABLE-ACCESS>
+                                            <SHORT-NAME>ReadManualButtonState</SHORT-NAME>
+                                            <ACCESSED-VARIABLE>
+                                                <AUTOSAR-VARIABLE-IREF>
+                                                    <PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/WiperControl/DriverInput_R</PORT-PROTOTYPE-REF>
+                                                    <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/DriverInputIf/ManualButtonState</TARGET-DATA-PROTOTYPE-REF>
+                                                </AUTOSAR-VARIABLE-IREF>
+                                            </ACCESSED-VARIABLE>
+                                        </VARIABLE-ACCESS>
+                                        <VARIABLE-ACCESS>
+                                            <SHORT-NAME>ReadMotorFault</SHORT-NAME>
+                                            <ACCESSED-VARIABLE>
+                                                <AUTOSAR-VARIABLE-IREF>
+                                                    <PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/WiperControl/MotorFeedback_R</PORT-PROTOTYPE-REF>
+                                                    <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/MotorFeedbackIf/MotorFault</TARGET-DATA-PROTOTYPE-REF>
+                                                </AUTOSAR-VARIABLE-IREF>
+                                            </ACCESSED-VARIABLE>
+                                        </VARIABLE-ACCESS>
+                                        <VARIABLE-ACCESS>
+                                            <SHORT-NAME>ReadResetRequest</SHORT-NAME>
+                                            <ACCESSED-VARIABLE>
+                                                <AUTOSAR-VARIABLE-IREF>
+                                                    <PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/WiperControl/DiagnosticCommand_R</PORT-PROTOTYPE-REF>
+                                                    <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/DiagnosticCommandIf/ResetRequest</TARGET-DATA-PROTOTYPE-REF>
+                                                </AUTOSAR-VARIABLE-IREF>
+                                            </ACCESSED-VARIABLE>
+                                        </VARIABLE-ACCESS>
+                                        <VARIABLE-ACCESS>
+                                            <SHORT-NAME>ReadCurrentTimeMs</SHORT-NAME>
+                                            <ACCESSED-VARIABLE>
+                                                <AUTOSAR-VARIABLE-IREF>
+                                                    <PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/WiperControl/SystemTime_R</PORT-PROTOTYPE-REF>
+                                                    <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/SystemTimeIf/CurrentTimeMs</TARGET-DATA-PROTOTYPE-REF>
+                                                </AUTOSAR-VARIABLE-IREF>
+                                            </ACCESSED-VARIABLE>
+                                        </VARIABLE-ACCESS>
+                                    </DATA-RECEIVE-POINT-BY-ARGUMENTS>
+                                    <DATA-SEND-POINTS>
+                                        <VARIABLE-ACCESS>
+                                            <SHORT-NAME>WriteMotorRequest</SHORT-NAME>
+                                            <ACCESSED-VARIABLE>
+                                                <AUTOSAR-VARIABLE-IREF>
+                                                    <PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ComponentTypes/WiperControl/WiperCommand_P</PORT-PROTOTYPE-REF>
+                                                    <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/WiperCommandIf/MotorRequest</TARGET-DATA-PROTOTYPE-REF>
+                                                </AUTOSAR-VARIABLE-IREF>
+                                            </ACCESSED-VARIABLE>
+                                        </VARIABLE-ACCESS>
+                                        <VARIABLE-ACCESS>
+                                            <SHORT-NAME>WriteHealthStatus</SHORT-NAME>
+                                            <ACCESSED-VARIABLE>
+                                                <AUTOSAR-VARIABLE-IREF>
+                                                    <PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ComponentTypes/WiperControl/WiperStatus_P</PORT-PROTOTYPE-REF>
+                                                    <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/WiperStatusIf/HealthStatus</TARGET-DATA-PROTOTYPE-REF>
+                                                </AUTOSAR-VARIABLE-IREF>
+                                            </ACCESSED-VARIABLE>
+                                        </VARIABLE-ACCESS>
+                                        <VARIABLE-ACCESS>
+                                            <SHORT-NAME>WriteRainRangeFault</SHORT-NAME>
+                                            <ACCESSED-VARIABLE>
+                                                <AUTOSAR-VARIABLE-IREF>
+                                                    <PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ComponentTypes/WiperControl/WiperStatus_P</PORT-PROTOTYPE-REF>
+                                                    <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/WiperStatusIf/RainRangeFault</TARGET-DATA-PROTOTYPE-REF>
+                                                </AUTOSAR-VARIABLE-IREF>
+                                            </ACCESSED-VARIABLE>
+                                        </VARIABLE-ACCESS>
+                                        <VARIABLE-ACCESS>
+                                            <SHORT-NAME>WriteRainStaleFault</SHORT-NAME>
+                                            <ACCESSED-VARIABLE>
+                                                <AUTOSAR-VARIABLE-IREF>
+                                                    <PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ComponentTypes/WiperControl/WiperStatus_P</PORT-PROTOTYPE-REF>
+                                                    <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/WiperStatusIf/RainStaleFault</TARGET-DATA-PROTOTYPE-REF>
+                                                </AUTOSAR-VARIABLE-IREF>
+                                            </ACCESSED-VARIABLE>
+                                        </VARIABLE-ACCESS>
+                                        <VARIABLE-ACCESS>
+                                            <SHORT-NAME>WriteMotorFaultLatched</SHORT-NAME>
+                                            <ACCESSED-VARIABLE>
+                                                <AUTOSAR-VARIABLE-IREF>
+                                                    <PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ComponentTypes/WiperControl/WiperStatus_P</PORT-PROTOTYPE-REF>
+                                                    <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/WiperStatusIf/MotorFaultLatched</TARGET-DATA-PROTOTYPE-REF>
+                                                </AUTOSAR-VARIABLE-IREF>
+                                            </ACCESSED-VARIABLE>
+                                        </VARIABLE-ACCESS>
+                                        <VARIABLE-ACCESS>
+                                            <SHORT-NAME>WriteInvalidModeFault</SHORT-NAME>
+                                            <ACCESSED-VARIABLE>
+                                                <AUTOSAR-VARIABLE-IREF>
+                                                    <PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ComponentTypes/WiperControl/WiperStatus_P</PORT-PROTOTYPE-REF>
+                                                    <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/WiperStatusIf/InvalidModeFault</TARGET-DATA-PROTOTYPE-REF>
+                                                </AUTOSAR-VARIABLE-IREF>
+                                            </ACCESSED-VARIABLE>
+                                        </VARIABLE-ACCESS>
+                                    </DATA-SEND-POINTS>
+                                    <SYMBOL>WiperControl_Run</SYMBOL>
+                                </RUNNABLE-ENTITY>
+                            </RUNNABLES>
+                            <SUPPORTS-MULTIPLE-INSTANTIATION>false</SUPPORTS-MULTIPLE-INSTANTIATION>
+                        </SWC-INTERNAL-BEHAVIOR>
+                    </INTERNAL-BEHAVIORS>
                 </APPLICATION-SW-COMPONENT-TYPE>
-                <INTERNAL-BEHAVIORS>
-                    <SWC-INTERNAL-BEHAVIOR>
-                        <SHORT-NAME>WiperControlBehavior</SHORT-NAME>
-                        <EVENTS>
-                            <INIT-EVENT>
-                                <SHORT-NAME>WiperInitEvent</SHORT-NAME>
-                                <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">/ComponentTypes/WiperControl/WiperControlBehavior/WiperControl_Init</START-ON-EVENT-REF>
-                            </INIT-EVENT>
-                            <TIMING-EVENT>
-                                <SHORT-NAME>WiperTimingEvent</SHORT-NAME>
-                                <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">/ComponentTypes/WiperControl/WiperControlBehavior/WiperControl_Run</START-ON-EVENT-REF>
-                                <PERIOD>0.1</PERIOD>
-                            </TIMING-EVENT>
-                        </EVENTS>
-                        <RUNNABLES>
-                            <RUNNABLE-ENTITY>
-                                <SHORT-NAME>WiperControl_Init</SHORT-NAME>
-                                <CAN-BE-INVOKED-CONCURRENTLY>false</CAN-BE-INVOKED-CONCURRENTLY>
-                                <DATA-SEND-POINTS>
-                                    <VARIABLE-ACCESS>
-                                        <SHORT-NAME>WriteMotorRequest</SHORT-NAME>
-                                        <ACCESSED-VARIABLE>
-                                            <AUTOSAR-VARIABLE-IREF>
-                                                <PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ComponentTypes/WiperControl/WiperCommand_P</PORT-PROTOTYPE-REF>
-                                                <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/WiperCommandIf/MotorRequest</TARGET-DATA-PROTOTYPE-REF>
-                                            </AUTOSAR-VARIABLE-IREF>
-                                        </ACCESSED-VARIABLE>
-                                    </VARIABLE-ACCESS>
-                                    <VARIABLE-ACCESS>
-                                        <SHORT-NAME>WriteHealthStatus</SHORT-NAME>
-                                        <ACCESSED-VARIABLE>
-                                            <AUTOSAR-VARIABLE-IREF>
-                                                <PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ComponentTypes/WiperControl/WiperStatus_P</PORT-PROTOTYPE-REF>
-                                                <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/WiperStatusIf/HealthStatus</TARGET-DATA-PROTOTYPE-REF>
-                                            </AUTOSAR-VARIABLE-IREF>
-                                        </ACCESSED-VARIABLE>
-                                    </VARIABLE-ACCESS>
-                                    <VARIABLE-ACCESS>
-                                        <SHORT-NAME>WriteRainRangeFault</SHORT-NAME>
-                                        <ACCESSED-VARIABLE>
-                                            <AUTOSAR-VARIABLE-IREF>
-                                                <PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ComponentTypes/WiperControl/WiperStatus_P</PORT-PROTOTYPE-REF>
-                                                <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/WiperStatusIf/RainRangeFault</TARGET-DATA-PROTOTYPE-REF>
-                                            </AUTOSAR-VARIABLE-IREF>
-                                        </ACCESSED-VARIABLE>
-                                    </VARIABLE-ACCESS>
-                                    <VARIABLE-ACCESS>
-                                        <SHORT-NAME>WriteRainStaleFault</SHORT-NAME>
-                                        <ACCESSED-VARIABLE>
-                                            <AUTOSAR-VARIABLE-IREF>
-                                                <PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ComponentTypes/WiperControl/WiperStatus_P</PORT-PROTOTYPE-REF>
-                                                <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/WiperStatusIf/RainStaleFault</TARGET-DATA-PROTOTYPE-REF>
-                                            </AUTOSAR-VARIABLE-IREF>
-                                        </ACCESSED-VARIABLE>
-                                    </VARIABLE-ACCESS>
-                                    <VARIABLE-ACCESS>
-                                        <SHORT-NAME>WriteMotorFaultLatched</SHORT-NAME>
-                                        <ACCESSED-VARIABLE>
-                                            <AUTOSAR-VARIABLE-IREF>
-                                                <PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ComponentTypes/WiperControl/WiperStatus_P</PORT-PROTOTYPE-REF>
-                                                <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/WiperStatusIf/MotorFaultLatched</TARGET-DATA-PROTOTYPE-REF>
-                                            </AUTOSAR-VARIABLE-IREF>
-                                        </ACCESSED-VARIABLE>
-                                    </VARIABLE-ACCESS>
-                                    <VARIABLE-ACCESS>
-                                        <SHORT-NAME>WriteInvalidModeFault</SHORT-NAME>
-                                        <ACCESSED-VARIABLE>
-                                            <AUTOSAR-VARIABLE-IREF>
-                                                <PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ComponentTypes/WiperControl/WiperStatus_P</PORT-PROTOTYPE-REF>
-                                                <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/WiperStatusIf/InvalidModeFault</TARGET-DATA-PROTOTYPE-REF>
-                                            </AUTOSAR-VARIABLE-IREF>
-                                        </ACCESSED-VARIABLE>
-                                    </VARIABLE-ACCESS>
-                                </DATA-SEND-POINTS>
-                                <SYMBOL>WiperControl_Init</SYMBOL>
-                            </RUNNABLE-ENTITY>
-                            <RUNNABLE-ENTITY>
-                                <SHORT-NAME>WiperControl_Run</SHORT-NAME>
-                                <CAN-BE-INVOKED-CONCURRENTLY>false</CAN-BE-INVOKED-CONCURRENTLY>
-                                <DATA-RECEIVE-POINT-BY-ARGUMENTS>
-                                    <VARIABLE-ACCESS>
-                                        <SHORT-NAME>ReadRainIntensity</SHORT-NAME>
-                                        <ACCESSED-VARIABLE>
-                                            <AUTOSAR-VARIABLE-IREF>
-                                                <PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/WiperControl/RainSensor_R</PORT-PROTOTYPE-REF>
-                                                <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/RainSensorIf/RainIntensity</TARGET-DATA-PROTOTYPE-REF>
-                                            </AUTOSAR-VARIABLE-IREF>
-                                        </ACCESSED-VARIABLE>
-                                    </VARIABLE-ACCESS>
-                                    <VARIABLE-ACCESS>
-                                        <SHORT-NAME>ReadRainSampleTimeStamp</SHORT-NAME>
-                                        <ACCESSED-VARIABLE>
-                                            <AUTOSAR-VARIABLE-IREF>
-                                                <PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/WiperControl/RainSensor_R</PORT-PROTOTYPE-REF>
-                                                <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/RainSensorIf/RainSampleTimeStamp</TARGET-DATA-PROTOTYPE-REF>
-                                            </AUTOSAR-VARIABLE-IREF>
-                                        </ACCESSED-VARIABLE>
-                                    </VARIABLE-ACCESS>
-                                    <VARIABLE-ACCESS>
-                                        <SHORT-NAME>ReadRainSampleAvailable</SHORT-NAME>
-                                        <ACCESSED-VARIABLE>
-                                            <AUTOSAR-VARIABLE-IREF>
-                                                <PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/WiperControl/RainSensor_R</PORT-PROTOTYPE-REF>
-                                                <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/RainSensorIf/RainSampleAvailable</TARGET-DATA-PROTOTYPE-REF>
-                                            </AUTOSAR-VARIABLE-IREF>
-                                        </ACCESSED-VARIABLE>
-                                    </VARIABLE-ACCESS>
-                                    <VARIABLE-ACCESS>
-                                        <SHORT-NAME>ReadWiperMode</SHORT-NAME>
-                                        <ACCESSED-VARIABLE>
-                                            <AUTOSAR-VARIABLE-IREF>
-                                                <PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/WiperControl/DriverInput_R</PORT-PROTOTYPE-REF>
-                                                <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/DriverInputIf/WiperMode</TARGET-DATA-PROTOTYPE-REF>
-                                            </AUTOSAR-VARIABLE-IREF>
-                                        </ACCESSED-VARIABLE>
-                                    </VARIABLE-ACCESS>
-                                    <VARIABLE-ACCESS>
-                                        <SHORT-NAME>ReadManualButtonState</SHORT-NAME>
-                                        <ACCESSED-VARIABLE>
-                                            <AUTOSAR-VARIABLE-IREF>
-                                                <PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/WiperControl/DriverInput_R</PORT-PROTOTYPE-REF>
-                                                <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/DriverInputIf/ManualButtonState</TARGET-DATA-PROTOTYPE-REF>
-                                            </AUTOSAR-VARIABLE-IREF>
-                                        </ACCESSED-VARIABLE>
-                                    </VARIABLE-ACCESS>
-                                    <VARIABLE-ACCESS>
-                                        <SHORT-NAME>ReadMotorFault</SHORT-NAME>
-                                        <ACCESSED-VARIABLE>
-                                            <AUTOSAR-VARIABLE-IREF>
-                                                <PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/WiperControl/MotorFeedback_R</PORT-PROTOTYPE-REF>
-                                                <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/MotorFeedbackIf/MotorFault</TARGET-DATA-PROTOTYPE-REF>
-                                            </AUTOSAR-VARIABLE-IREF>
-                                        </ACCESSED-VARIABLE>
-                                    </VARIABLE-ACCESS>
-                                    <VARIABLE-ACCESS>
-                                        <SHORT-NAME>ReadResetRequest</SHORT-NAME>
-                                        <ACCESSED-VARIABLE>
-                                            <AUTOSAR-VARIABLE-IREF>
-                                                <PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/ComponentTypes/WiperControl/DiagnosticCommand_R</PORT-PROTOTYPE-REF>
-                                                <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/DiagnosticCommandIf/ResetRequest</TARGET-DATA-PROTOTYPE-REF>
-                                            </AUTOSAR-VARIABLE-IREF>
-                                        </ACCESSED-VARIABLE>
-                                    </VARIABLE-ACCESS>
-                                </DATA-RECEIVE-POINT-BY-ARGUMENTS>
-                                <DATA-SEND-POINTS>
-                                    <VARIABLE-ACCESS>
-                                        <SHORT-NAME>WriteMotorRequest</SHORT-NAME>
-                                        <ACCESSED-VARIABLE>
-                                            <AUTOSAR-VARIABLE-IREF>
-                                                <PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ComponentTypes/WiperControl/WiperCommand_P</PORT-PROTOTYPE-REF>
-                                                <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/WiperCommandIf/MotorRequest</TARGET-DATA-PROTOTYPE-REF>
-                                            </AUTOSAR-VARIABLE-IREF>
-                                        </ACCESSED-VARIABLE>
-                                    </VARIABLE-ACCESS>
-                                    <VARIABLE-ACCESS>
-                                        <SHORT-NAME>WriteHealthStatus</SHORT-NAME>
-                                        <ACCESSED-VARIABLE>
-                                            <AUTOSAR-VARIABLE-IREF>
-                                                <PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ComponentTypes/WiperControl/WiperStatus_P</PORT-PROTOTYPE-REF>
-                                                <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/WiperStatusIf/HealthStatus</TARGET-DATA-PROTOTYPE-REF>
-                                            </AUTOSAR-VARIABLE-IREF>
-                                        </ACCESSED-VARIABLE>
-                                    </VARIABLE-ACCESS>
-                                    <VARIABLE-ACCESS>
-                                        <SHORT-NAME>WriteRainRangeFault</SHORT-NAME>
-                                        <ACCESSED-VARIABLE>
-                                            <AUTOSAR-VARIABLE-IREF>
-                                                <PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ComponentTypes/WiperControl/WiperStatus_P</PORT-PROTOTYPE-REF>
-                                                <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/WiperStatusIf/RainRangeFault</TARGET-DATA-PROTOTYPE-REF>
-                                            </AUTOSAR-VARIABLE-IREF>
-                                        </ACCESSED-VARIABLE>
-                                    </VARIABLE-ACCESS>
-                                    <VARIABLE-ACCESS>
-                                        <SHORT-NAME>WriteRainStaleFault</SHORT-NAME>
-                                        <ACCESSED-VARIABLE>
-                                            <AUTOSAR-VARIABLE-IREF>
-                                                <PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ComponentTypes/WiperControl/WiperStatus_P</PORT-PROTOTYPE-REF>
-                                                <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/WiperStatusIf/RainStaleFault</TARGET-DATA-PROTOTYPE-REF>
-                                            </AUTOSAR-VARIABLE-IREF>
-                                        </ACCESSED-VARIABLE>
-                                    </VARIABLE-ACCESS>
-                                    <VARIABLE-ACCESS>
-                                        <SHORT-NAME>WriteMotorFaultLatched</SHORT-NAME>
-                                        <ACCESSED-VARIABLE>
-                                            <AUTOSAR-VARIABLE-IREF>
-                                                <PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ComponentTypes/WiperControl/WiperStatus_P</PORT-PROTOTYPE-REF>
-                                                <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/WiperStatusIf/MotorFaultLatched</TARGET-DATA-PROTOTYPE-REF>
-                                            </AUTOSAR-VARIABLE-IREF>
-                                        </ACCESSED-VARIABLE>
-                                    </VARIABLE-ACCESS>
-                                    <VARIABLE-ACCESS>
-                                        <SHORT-NAME>WriteInvalidModeFault</SHORT-NAME>
-                                        <ACCESSED-VARIABLE>
-                                            <AUTOSAR-VARIABLE-IREF>
-                                                <PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ComponentTypes/WiperControl/WiperStatus_P</PORT-PROTOTYPE-REF>
-                                                <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterfaces/WiperStatusIf/InvalidModeFault</TARGET-DATA-PROTOTYPE-REF>
-                                            </AUTOSAR-VARIABLE-IREF>
-                                        </ACCESSED-VARIABLE>
-                                    </VARIABLE-ACCESS>
-                                </DATA-SEND-POINTS>
-                                <SYMBOL>WiperControl_Run</SYMBOL>
-                            </RUNNABLE-ENTITY>
-                        </RUNNABLES>
-                        <SUPPORTS-MULTIPLE-INSTANTIATION>false</SUPPORTS-MULTIPLE-INSTANTIATION>
-                    </SWC-INTERNAL-BEHAVIOR>
-                </INTERNAL-BEHAVIORS>
             </ELEMENTS>
         </AR-PACKAGE>
     </AR-PACKAGES>
