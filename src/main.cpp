@@ -3,6 +3,7 @@
 #include "lighting_verification.h"
 #include "door_verification.h"
 #include "bcm_verification.h"
+#include "rtos_tasks.h"
 // ============================================
 // TEST ENVIRONMENT
 // ============================================
@@ -858,11 +859,94 @@ void setup()
     Lighting_RunVerification();
     Door_RunVerification();
     Bcm_RunVerification();
-}
+        Serial.println("\nStarting BCM Runtime...");
 
+    if (BcmRuntime_Start())
+    {
+        Serial.println("BCM Runtime Started");
+    }
+    else
+    {
+        Serial.println("BCM Runtime Startup FAILED");
+    }
+}
 
 
 void loop()
 {
-    // Test suite executes once.
+    BcmOutputs outputs{};
+    BcmRuntimeStats stats{};
+
+    if (BcmRuntime_GetSnapshot(&outputs, &stats))
+    {
+        Serial.println("\n===== BCM RUNTIME =====");
+
+        Serial.printf(
+            "System Ready : %s\n",
+            outputs.systemReady ? "YES" : "NO"
+        );
+
+        Serial.printf(
+            "Wiper        : %d\n",
+            outputs.wiper.motorRequest
+        );
+
+        Serial.printf(
+            "Headlights   : %d\n",
+            outputs.lighting.headlightRequest
+        );
+
+        Serial.printf(
+            "Door Warning : %d\n",
+            outputs.door.doorAjarWarning
+        );
+
+        Serial.printf(
+            "Fault Mask   : 0x%08lX\n",
+            (unsigned long)
+            outputs.diagnostics.activeFaultMask
+        );
+
+        Serial.println("\n--- FAST TASK (10 ms) ---");
+
+        Serial.printf("Executions : %lu\n",
+            (unsigned long)stats.fastTask.executionCount);
+
+        Serial.printf("Min Period : %lu us\n",
+            (unsigned long)stats.fastTask.minPeriodUs);
+
+        Serial.printf("Max Period : %lu us\n",
+            (unsigned long)stats.fastTask.maxPeriodUs);
+
+        Serial.printf("Max Exec   : %lu us\n",
+            (unsigned long)stats.fastTask.maxExecutionUs);
+
+        Serial.printf("Max Jitter : %lu us\n",
+            (unsigned long)stats.fastTask.maxJitterUs);
+
+        Serial.printf("Misses     : %lu\n",
+            (unsigned long)stats.fastTask.deadlineMissCount);
+
+        Serial.println("\n--- SLOW TASK (100 ms) ---");
+
+        Serial.printf("Executions : %lu\n",
+            (unsigned long)stats.slowTask.executionCount);
+
+        Serial.printf("Min Period : %lu us\n",
+            (unsigned long)stats.slowTask.minPeriodUs);
+
+        Serial.printf("Max Period : %lu us\n",
+            (unsigned long)stats.slowTask.maxPeriodUs);
+
+        Serial.printf("Max Exec   : %lu us\n",
+            (unsigned long)stats.slowTask.maxExecutionUs);
+
+        Serial.printf("Max Jitter : %lu us\n",
+            (unsigned long)stats.slowTask.maxJitterUs);
+
+        Serial.printf("Misses     : %lu\n",
+            (unsigned long)stats.slowTask.deadlineMissCount);
+    }
+
+    delay(2000);
 }
