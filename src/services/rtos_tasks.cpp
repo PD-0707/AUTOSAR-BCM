@@ -3,7 +3,8 @@
 #include <freertos/task.h>
 #include <freertos/semphr.h>
 #include <esp_timer.h>
-
+#include "sensor_service.h"
+#include "actuator_service.h"
 #include "rtos_tasks.h"
 constexpr bool ENABLE_TIMING_FAULT = false;
 
@@ -93,44 +94,14 @@ namespace
     // Physical drivers will replace these in Hour 3.
 
     void AcquireFastInputs(uint32_t now)
-    {
-        inputs.door.vehicleMoving = true;
-
-        for (uint8_t i = 0;
-             i < BCM_DOOR_COUNT; i++)
-        {
-            inputs.door.doors[i].rawState = 0;
-
-            inputs.door.doors[i].sampleAvailable =
-                true;
-
-            inputs.door.doors[i].sampleTimeStamp =
-                now;
-        }
-    }
+{
+    SensorService_ReadFast(&inputs, now);
+}
 
     void AcquireSlowInputs(uint32_t now)
-    {
-        inputs.wiper.mode = WIPERMODE_AUTO;
-        inputs.wiper.rainIntensity = 80;
-        inputs.wiper.button = BCM_BUTTON_RELEASED;
-
-        inputs.wiper.motorFault = false;
-        inputs.wiper.resetRequest = false;
-
-        inputs.wiper.rainSampleAvailable = true;
-        inputs.wiper.rainSampleTimeStamp = now;
-
-        inputs.lighting.mode = LIGHTING_MODE_AUTO;
-        inputs.lighting.ambientLight = 20;
-
-        inputs.lighting.ambientSampleAvailable =
-            true;
-
-        inputs.lighting.ambientSampleTimeStamp =
-            now;
-    }
-
+{
+    SensorService_ReadSlow(&inputs, now);
+}
     void FastTask(void *parameter)
     {
         // Wait until both tasks have been created.
@@ -164,6 +135,7 @@ namespace
             Bcm_RunDiagnostics(
                 &state, &outputs
             );
+            ActuatorService_ApplyFast(&outputs);
 
             uint64_t finish =
                 esp_timer_get_time();
@@ -227,6 +199,7 @@ namespace
         Bcm_RunLighting(
             &inputs, &state, &outputs, now
         );
+        ActuatorService_ApplySlow(&outputs);
 
         uint64_t finish = esp_timer_get_time();
 
@@ -259,6 +232,12 @@ bool BcmRuntime_Start()
 {
     if (runtimeStarted)
         return true;
+    SensorService_Init();
+
+if (!ActuatorService_Init())
+{
+    return false;
+}
 
     bcmMutex = xSemaphoreCreateMutex();
 

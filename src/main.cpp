@@ -4,6 +4,8 @@
 #include "door_verification.h"
 #include "bcm_verification.h"
 #include "rtos_tasks.h"
+#include "gpio_driver.h"
+#include "bcm_pins.h"
 // ============================================
 // TEST ENVIRONMENT
 // ============================================
@@ -796,7 +798,44 @@ void TestTimestampRollover()
           MOTOR_OPERATION_OFF,
           outputs.motorRequest);
 }
+void TestPhysicalGpio()
+{
+    Gpio_Init();
 
+    // Temporary digital output before PWM integration
+    pinMode(PIN_WIPER_PWM, OUTPUT);
+    digitalWrite(PIN_WIPER_PWM, LOW);
+
+    Serial.println("===== HARDWARE TEST =====");
+
+    uint32_t start = millis();
+
+    while (millis() - start < 30000U)
+    {
+        bool door = Gpio_ReadButton(PIN_DOOR_FL);
+
+        bool wiper = Gpio_ReadButton(PIN_WIPER_BUTTON);
+
+        bool dark = Gpio_ReadButton(PIN_DARK);
+
+        Gpio_WriteOutput(PIN_DOOR_WARNING, door);
+        Gpio_WriteOutput(PIN_WIPER_PWM, wiper);
+        Gpio_WriteOutput(PIN_HEADLIGHT, dark);
+
+        Serial.printf(
+            "Door: %d | Wiper: %d | Dark: %d\n",
+            door, wiper, dark
+        );
+
+        delay(100);
+    }
+
+    Gpio_WriteOutput(PIN_DOOR_WARNING, false);
+    Gpio_WriteOutput(PIN_WIPER_PWM, false);
+    Gpio_WriteOutput(PIN_HEADLIGHT, false);
+
+    Serial.println("HARDWARE TEST COMPLETED");
+}
 // ============================================
 // MAIN TEST EXECUTION
 // ============================================
